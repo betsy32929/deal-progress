@@ -16468,10 +16468,37 @@ syncExternalInvoice746=function(){
  }}catch(error){console.error('我方開票欄位解除鎖定失敗',error);}
  return result;
 };
-document.querySelector('.app-version').textContent='V1440';
-document.querySelector('title').textContent='成交管理 V1440・彩虹版';
-Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1440・彩虹版'},set(){}});
-document.documentElement.classList.add('version-ready-v1397','version-ready-v1398','version-ready-v1399','version-ready-v1400','version-ready-v1401','version-ready-v1402','version-ready-v1403','version-ready-v1404','version-ready-v1405','version-ready-v1406','version-ready-v1407','version-ready-v1408','version-ready-v1409','version-ready-v1410','version-ready-v1411','version-ready-v1412','version-ready-v1413','version-ready-v1414','version-ready-v1415','version-ready-v1416','version-ready-v1417','version-ready-v1418','version-ready-v1419','version-ready-v1420','version-ready-v1421','version-ready-v1422','version-ready-v1423','version-ready-v1424','version-ready-v1425','version-ready-v1426','version-ready-v1427','version-ready-v1428','version-ready-v1429','version-ready-v1430','version-ready-v1439','version-ready-v1440');
+/* V1441: Keep the three-part invoice on its own verified stock coordinates.
+   Older two-part tuning had shifted the three-part amount fields into one another. */
+const excelItemsBeforeV1441=excelItemsFromPrintHTMLV965;
+excelItemsFromPrintHTMLV965=async function(html,options){
+ const items=await excelItemsBeforeV1441.apply(this,arguments);
+ if(options?.sheetName!=='發票套印'||String(options?.invoiceType||'2')!=='3')return items;
+ const fixed={
+  buyer:[31.89,13.14,69.79,4.14],month:[111.30,18.21,4.45,4.45],day:[120.80,18.21,5.78,4.45],
+  city:[30.20,23.28,13.24,3.41],district:[49.57,23.28,12.87,3.41],road:[70.39,23.28,10.35,3.41],
+  section:[87.83,23.28,6.62,3.41],lane:[100.72,23.28,5.90,3.41],alley:[111.78,23.28,5.90,3.41],
+  number:[124.17,23.28,6.02,3.41],subNumber:[135.36,23.28,5.90,3.41],floor:[141.60,23.28,3.01,3.41],room:[148.12,23.28,6.74,3.41],
+  item:[15.64,32.69,38.02,4.03],quantity:[55.47,32.69,13.36,4.03],unitPrice:[70.51,32.69,14.32,4.03],
+  lineAmount:[86.51,32.69,26.83,4.03],notes:[115.39,32.69,42.59,9.21],
+  net:[86.63,58.76,26.71,4.24],tax:[86.63,64.03,26.71,5.28],total:[86.63,70.34,26.71,4.14],taxTick:[48.73,66.72,6.14,3.62]
+ };
+ const taxIdX=[32.13,37.87,43.62,49.36,55.10,60.85,66.59,72.34];
+ const uppercaseSlots=[32.13,41.39,50.65,59.92,69.18,78.44,87.70,96.97,106.23];
+ const uppercase=items.filter(item=>/^uppercaseDigit/.test(item.field)),uppercaseStart=Math.max(0,uppercaseSlots.length-uppercase.length);
+ let uppercaseIndex=0;
+ for(const item of items){
+  const box=fixed[item.field];if(box)[item.left,item.top,item.width,item.height]=box;
+  const taxIdMatch=item.field.match(/^taxId(\d)$/);if(taxIdMatch){item.left=taxIdX[Number(taxIdMatch[1])];item.top=17.79;item.width=5.74;item.height=4.45;}
+  if(/^uppercaseDigit/.test(item.field)){item.left=uppercaseSlots[uppercaseStart+uppercaseIndex++];item.top=75.31;item.width=4.45;item.height=4.14;item.align='center';}
+  if(box||taxIdMatch||/^uppercaseDigit/.test(item.field))item.fontPt=10.86;
+ }
+ return items;
+};
+document.querySelector('.app-version').textContent='V1441';
+document.querySelector('title').textContent='成交管理 V1441・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1441・彩虹版'},set(){}});
+document.documentElement.classList.add('version-ready-v1397','version-ready-v1398','version-ready-v1399','version-ready-v1400','version-ready-v1401','version-ready-v1402','version-ready-v1403','version-ready-v1404','version-ready-v1405','version-ready-v1406','version-ready-v1407','version-ready-v1408','version-ready-v1409','version-ready-v1410','version-ready-v1411','version-ready-v1412','version-ready-v1413','version-ready-v1414','version-ready-v1415','version-ready-v1416','version-ready-v1417','version-ready-v1418','version-ready-v1419','version-ready-v1420','version-ready-v1421','version-ready-v1422','version-ready-v1423','version-ready-v1424','version-ready-v1425','version-ready-v1426','version-ready-v1427','version-ready-v1428','version-ready-v1429','version-ready-v1430','version-ready-v1439','version-ready-v1440','version-ready-v1441');
 </script>
 </body></html>
 
