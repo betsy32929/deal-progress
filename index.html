@@ -15097,7 +15097,7 @@ function actualSideRatioV1321(side){const ratio=actualCalculate(draft).allocatio
 const taiAllocationHTMLBeforeV1321=taiAllocationHTML;
 taiAllocationHTML=function(side){
  const template=document.createElement('template');template.innerHTML=taiAllocationHTMLBeforeV1321.apply(this,arguments);
- const ratio=taiSideRatioV1321(side);template.content.querySelectorAll('[data-tai-part="pct"]').forEach(input=>{input.value=directShareTextV1321(ratio*Number(input.value)/100);input.max=String(ratio);input.setAttribute('aria-label',(side==='dev'?'開發':'銷售')+'占總業績比例');});return template.innerHTML;
+ template.content.querySelectorAll('[data-tai-part="pct"]').forEach(input=>{input.max='100';input.setAttribute('aria-label',(side==='dev'?'開發':'銷售')+'組內分配比例');});return template.innerHTML;
 };
 const actualTeamHTMLBeforeV1321=actualTeamHTML;
 actualTeamHTML=function(side){
@@ -15108,9 +15108,9 @@ actualTeamHTML=function(side){
 document.addEventListener('input',event=>{
  const input=event.target;
  if(input.matches?.('#tai-allocation [data-tai-part="pct"]')){
-  event.stopImmediatePropagation();const side=input.dataset.taiSide,index=+input.dataset.taiIndex,ratio=taiSideRatioV1321(side),overall=input.value===''?'':Number(input.value),rows=taiSideRows(draft,side);
-  rows[index].pct=overall===''?'':overall/ratio*100;
-  if(rows.length===2&&overall!==''&&Number.isFinite(overall)&&overall>=0&&overall<=ratio){rows[1-index].pct=100-rows[index].pct;const other=$('tai-share-'+side+'-'+(1-index));if(other)other.value=directShareTextV1321(ratio-overall);}
+  event.stopImmediatePropagation();const side=input.dataset.taiSide,index=+input.dataset.taiIndex,share=input.value===''?'':Number(input.value),rows=taiSideRows(draft,side);
+  rows[index].pct=share;
+  if(rows.length===2&&share!==''&&Number.isFinite(share)&&share>=0&&share<=100){rows[1-index].pct=100-share;const other=$('tai-share-'+side+'-'+(1-index));if(other)other.value=directShareTextV1321(100-share);}
   (draft._taiShares??={})[side]=rows;refreshTaiPerformance(true);scheduleAuto();return;
  }
  const match=input.dataset?.ac?.match(/^(dev|sale)\.(\d+)\.pct$/);if(!match)return;
@@ -16495,10 +16495,10 @@ excelItemsFromPrintHTMLV965=async function(html,options){
  }
  return items;
 };
-document.querySelector('.app-version').textContent='V1441';
-document.querySelector('title').textContent='成交管理 V1441・彩虹版';
-Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1441・彩虹版'},set(){}});
-document.documentElement.classList.add('version-ready-v1397','version-ready-v1398','version-ready-v1399','version-ready-v1400','version-ready-v1401','version-ready-v1402','version-ready-v1403','version-ready-v1404','version-ready-v1405','version-ready-v1406','version-ready-v1407','version-ready-v1408','version-ready-v1409','version-ready-v1410','version-ready-v1411','version-ready-v1412','version-ready-v1413','version-ready-v1414','version-ready-v1415','version-ready-v1416','version-ready-v1417','version-ready-v1418','version-ready-v1419','version-ready-v1420','version-ready-v1421','version-ready-v1422','version-ready-v1423','version-ready-v1424','version-ready-v1425','version-ready-v1426','version-ready-v1427','version-ready-v1428','version-ready-v1429','version-ready-v1430','version-ready-v1439','version-ready-v1440','version-ready-v1441');
+document.querySelector('.app-version').textContent='V1442';
+document.querySelector('title').textContent='成交管理 V1442・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1442・彩虹版'},set(){}});
+document.documentElement.classList.add('version-ready-v1397','version-ready-v1398','version-ready-v1399','version-ready-v1400','version-ready-v1401','version-ready-v1402','version-ready-v1403','version-ready-v1404','version-ready-v1405','version-ready-v1406','version-ready-v1407','version-ready-v1408','version-ready-v1409','version-ready-v1410','version-ready-v1411','version-ready-v1412','version-ready-v1413','version-ready-v1414','version-ready-v1415','version-ready-v1416','version-ready-v1417','version-ready-v1418','version-ready-v1419','version-ready-v1420','version-ready-v1421','version-ready-v1422','version-ready-v1423','version-ready-v1424','version-ready-v1425','version-ready-v1426','version-ready-v1427','version-ready-v1428','version-ready-v1429','version-ready-v1430','version-ready-v1439','version-ready-v1440','version-ready-v1441','version-ready-v1442');
 </script>
 </body></html>
 
