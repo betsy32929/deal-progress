@@ -16628,6 +16628,26 @@ document.querySelector('.app-version').textContent='V1453';
 document.querySelector('title').textContent='成交管理 V1453・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1453・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1453');
+/* V1454: also replace the legacy minor-agent input during the first case render. */
+function partyRowsHTMLV1454(side,html){
+ const template=document.createElement('template');template.innerHTML=html;
+ const rows=side==='seller'?draft._sellerRows||[]:draft._buyerRows||[];
+ rows.filter(row=>row.minor).forEach(row=>{
+  const input=template.content.querySelector('#'+side+'-'+row.id+'-agent'),line=input?.closest(side==='seller'?'.seller-entry-line':'.buyer-entry-line'),cell=line?.parentElement;
+  if(!cell)return;
+  if(line)line.hidden=true;
+  const note=document.createElement('span');note.className='minor-agent-note-v1453';note.textContent='請於下方填寫法定代理人';cell.append(note);
+ });
+ return template.innerHTML;
+}
+const sellerRowsHTMLBeforeV1454=sellerRowsHTML,buyerRowsHTMLBeforeV1454=buyerRowsHTML;
+sellerRowsHTML=function(){return partyRowsHTMLV1454('seller',sellerRowsHTMLBeforeV1454());};
+buyerRowsHTML=function(){return partyRowsHTMLV1454('buyer',buyerRowsHTMLBeforeV1454());};
+decorateMinorAgentsV1453();
+document.querySelector('.app-version').textContent='V1454';
+document.querySelector('title').textContent='成交管理 V1454・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1454・彩虹版'},set(){}});
+document.documentElement.classList.add('version-ready-v1454');
 </script>
 </body></html>
 
