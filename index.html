@@ -1763,7 +1763,7 @@ function sellerMark(r,part){const key=sellerKey(r,part);return draft._checkMarks
 function syncSellerSummary(){draft.sellerDetails=(draft._sellerRows||[]).map((r,i)=>'賣方'+(i+1)+'｜簽約人：'+r.signer+'｜身分證字號／統一編號：'+(r.identity||'')+'｜'+partyPrimaryScanLabelV1219(r)+'：'+sellerMark(r,'signerScan')+'｜代理人：'+r.agent+(sellerHasAgent(r)?'｜代理人身分證掃描：'+sellerMark(r,'agentScan')+'｜授權書：'+sellerMark(r,'authorization')+' '+(r.authCopy||''):'')+'｜權狀登記人：'+r.owner+'｜權利範圍：'+r.share).join('\n');}
 function sellerAuthHTML(r){return '<div class="seller-agent-docs" '+(sellerHasAgent(r)?'':'hidden')+'>'+actionHTML({id:sellerKey(r,'agentScan'),label:'身分證掃描'})+'<div class="seller-auth-line">'+actionHTML({id:sellerKey(r,'authorization'),label:'授權書'})+'<div class="seller-auth-options">'+authChoicesV1217(r).map(v=>'<button type="button" class="choice" data-seller-auth="'+r.id+'" data-copy="'+v+'" aria-pressed="'+(r.authCopy===v)+'">'+v+'</button>').join('')+'</div></div></div>';}
 function sellerRowsHTML(){
- const headers=['序','賣方權狀(合約)登記人','賣方權利範圍','身分證掃描','賣方合約代理人','身分證掃描','授權書'];
+ const headers=['序','賣方權狀(合約)登記人','賣方權利範圍','身分證／戶口名簿掃描','賣方合約代理人','身分證掃描','授權書'];
  const input=(r,i,key,label)=>'<div class="seller-entry-line"><input id="seller-'+r.id+'-'+key+'" aria-label="第'+(i+1)+'位'+label+'" data-seller-id="'+r.id+'" data-seller-text="'+key+'" value="'+esc(r[key]??'')+'" placeholder="'+(key==='share'?'例如 1/1':key==='agent'?'代理人':'')+'">'+(key==='share'?'<button type="button" class="choice seller-share-all" data-seller-share-all="'+r.id+'">全部</button>':'')+(key==='agent'?'<button type="button" class="choice seller-agent-none" data-seller-agent-none="'+r.id+'" aria-pressed="'+(r.agent==='無')+'">無</button>':'')+'</div>';
  return '<div class="seller-table-heading">'+headers.flatMap((label,i)=>i===1?[label,'身分證字號／統一編號']:[label]).map(label=>'<div>'+label+'</div>').join('')+'</div>'+draft._sellerRows.map((r,i)=>{
  const hidden=sellerHasAgent(r)?'':' hidden';
@@ -1831,7 +1831,7 @@ function buyerMark(r,part){const key=buyerKey(r,part);return draft._checkMarks?.
 function syncBuyerSummary(){draft.buyerDetails=(draft._buyerRows||[]).map((r,i)=>'買方'+(i+1)+'｜簽約人：'+r.signer+'｜身分證字號／統一編號：'+(r.identity||'')+'｜'+partyPrimaryScanLabelV1219(r)+'：'+buyerMark(r,'signerScan')+'｜代理人：'+r.agent+(buyerHasAgent(r)?'｜代理人身分證掃描：'+buyerMark(r,'agentScan')+'｜授權書：'+buyerMark(r,'authorization')+' '+(r.authCopy||''):'')+'｜權利範圍：'+r.share).join('\n');}
 function buyerAuthHTML(r){return '<div class="buyer-agent-docs" '+(buyerHasAgent(r)?'':'hidden')+'>'+actionHTML({id:buyerKey(r,'agentScan'),label:'身分證掃描'})+'<div class="buyer-auth-line">'+actionHTML({id:buyerKey(r,'authorization'),label:'授權書'})+'<div class="buyer-auth-options">'+authChoicesV1217(r).map(v=>'<button type="button" class="choice" data-buyer-auth="'+r.id+'" data-copy="'+v+'" aria-pressed="'+(r.authCopy===v)+'">'+v+'</button>').join('')+'</div></div></div>';}
 function buyerRowsHTML(){
- const headers=['序','買方合約簽約人','買方權利範圍','身分證掃描','買方合約代理人','身分證掃描','授權書'];
+ const headers=['序','買方合約簽約人','買方權利範圍','身分證／戶口名簿掃描','買方合約代理人','身分證掃描','授權書'];
  const input=(r,i,key,label)=>'<div class="buyer-entry-line"><input id="buyer-'+r.id+'-'+key+'" aria-label="第'+(i+1)+'位'+label+'" data-buyer-id="'+r.id+'" data-buyer-text="'+key+'" value="'+esc(r[key]??'')+'" placeholder="'+(key==='share'?'例如 1/1':key==='agent'?'代理人':'')+'">'+(key==='share'?'<button type="button" class="choice buyer-share-all" data-buyer-share-all="'+r.id+'">全部</button>':'')+(key==='agent'?'<button type="button" class="choice buyer-agent-none" data-buyer-agent-none="'+r.id+'" aria-pressed="'+(r.agent==='無')+'">無</button>':'')+'</div>';
  return '<div class="buyer-table-heading">'+headers.flatMap((label,i)=>i===1?[label,'身分證字號／統一編號']:[label]).map(label=>'<div>'+label+'</div>').join('')+'</div>'+draft._buyerRows.map((r,i)=>{
  const hidden=buyerHasAgent(r)?'':' hidden';
@@ -13810,7 +13810,7 @@ const openCaseBeforeV1213=openCase;openCase=async function(){const result=await 
 {const style=document.createElement('style');style.id='section-order-v1213-style';style.textContent='#stage-closing-v1213{scroll-margin-top:calc(var(--editor-head-height,94px) + 12px)}';document.head.append(style);}
 // V1216: A company/business signed by its responsible person does not require an authorization letter.
 function companyPartyV1216(row){const identity=String(row?.identity||'').replace(/\D/g,''),name=String(row?.signer||'');return identity.length===8||/(公司|企業|商行|行號|商號|工作室|股份|有限公司)/.test(name);}
-function partyPrimaryScanLabelV1219(row){return companyPartyV1216(row)?'公司營登':'身分證掃描';}
+function partyPrimaryScanLabelV1219(row){return row?.minor||row?.partyTypeV1439==='minor'?'戶口名簿掃描':companyPartyV1216(row)?'公司營登':'身分證掃描';}
 function authChoicesV1217(row){return companyPartyV1216(row)?['負責人','正本','影本','缺']:['正本','影本','缺'];}
 function responsiblePersonV1216(row){return companyPartyV1216(row)&&row?.authCopy==='負責人';}
 function syncResponsibleAuthorizationV1216(side,row){
@@ -16569,10 +16569,10 @@ document.addEventListener('click',async event=>{
  try{await navigator.clipboard.writeText(text);copied=true}catch(_){area.focus();area.select();try{copied=document.execCommand('copy')}catch(_){}}
  if(copied){dialog.close();toast('已複製臉書成交文')}else toast('複製未成功，請按 Ctrl+C');
 },true);
-document.querySelector('.app-version').textContent='V1450';
-document.querySelector('title').textContent='成交管理 V1450・彩虹版';
-Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1450・彩虹版'},set(){}});
-document.documentElement.classList.add('version-ready-v1397','version-ready-v1398','version-ready-v1399','version-ready-v1400','version-ready-v1401','version-ready-v1402','version-ready-v1403','version-ready-v1404','version-ready-v1405','version-ready-v1406','version-ready-v1407','version-ready-v1408','version-ready-v1409','version-ready-v1410','version-ready-v1411','version-ready-v1412','version-ready-v1413','version-ready-v1414','version-ready-v1415','version-ready-v1416','version-ready-v1417','version-ready-v1418','version-ready-v1419','version-ready-v1420','version-ready-v1421','version-ready-v1422','version-ready-v1423','version-ready-v1424','version-ready-v1425','version-ready-v1426','version-ready-v1427','version-ready-v1428','version-ready-v1429','version-ready-v1430','version-ready-v1439','version-ready-v1440','version-ready-v1441','version-ready-v1442','version-ready-v1443','version-ready-v1444','version-ready-v1445','version-ready-v1446','version-ready-v1447','version-ready-v1448','version-ready-v1449','version-ready-v1450');
+document.querySelector('.app-version').textContent='V1451';
+document.querySelector('title').textContent='成交管理 V1451・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1451・彩虹版'},set(){}});
+document.documentElement.classList.add('version-ready-v1397','version-ready-v1398','version-ready-v1399','version-ready-v1400','version-ready-v1401','version-ready-v1402','version-ready-v1403','version-ready-v1404','version-ready-v1405','version-ready-v1406','version-ready-v1407','version-ready-v1408','version-ready-v1409','version-ready-v1410','version-ready-v1411','version-ready-v1412','version-ready-v1413','version-ready-v1414','version-ready-v1415','version-ready-v1416','version-ready-v1417','version-ready-v1418','version-ready-v1419','version-ready-v1420','version-ready-v1421','version-ready-v1422','version-ready-v1423','version-ready-v1424','version-ready-v1425','version-ready-v1426','version-ready-v1427','version-ready-v1428','version-ready-v1429','version-ready-v1430','version-ready-v1439','version-ready-v1440','version-ready-v1441','version-ready-v1442','version-ready-v1443','version-ready-v1444','version-ready-v1445','version-ready-v1446','version-ready-v1447','version-ready-v1448','version-ready-v1449','version-ready-v1450','version-ready-v1451');
 </script>
 </body></html>
 
