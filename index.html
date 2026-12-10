@@ -16667,6 +16667,12 @@ document.querySelector('.app-version').textContent='V1455';
 document.querySelector('title').textContent='成交管理 V1455・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1455・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1455');
+/* V1456: legacy flex rules must not override the hidden minor-agent row. */
+const guardianStyleV1456=document.createElement('style');guardianStyleV1456.textContent='.seller-entry-line[hidden],.buyer-entry-line[hidden]{display:none!important}';document.head.append(guardianStyleV1456);
+document.querySelector('.app-version').textContent='V1456';
+document.querySelector('title').textContent='成交管理 V1456・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1456・彩虹版'},set(){}});
+document.documentElement.classList.add('version-ready-v1456');
 </script>
 </body></html>
 
