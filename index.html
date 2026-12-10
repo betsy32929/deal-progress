@@ -16734,6 +16734,23 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1461';
 document.querySelector('title').textContent='成交管理 V1461・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1461・彩虹版'},set(){}});
+/* V1462: a zero buyer service fee with method "無" is complete without a date. */
+const buyerZeroMethodStateBeforeV1462=progressStepState;
+progressStepState=function(c,step){
+ if(step?.id==='buyerMethod'&&num(c?.buyerFee)===0&&String(c?.[step.method]||'').trim()==='無')return {done:true,label:'無'};
+ return buyerZeroMethodStateBeforeV1462.apply(this,arguments);
+};
+const buyerZeroMethodRowBeforeV1462=progressRowHTML;
+progressRowHTML=function(step,rendered){
+ const html=buyerZeroMethodRowBeforeV1462.apply(this,arguments);if(step?.id!=='buyerMethod'||num(draft?.buyerFee)!==0)return html;
+ const template=document.createElement('template');template.innerHTML=html;const input=template.content.querySelector('[data-buyer-method-date-v1205]');
+ if(input){input.disabled=true;input.placeholder='免填';input.value='';input.closest('label')?.classList.add('buyer-zero-date-v1462');}
+ return template.innerHTML;
+};
+const buyerZeroStyleV1462=document.createElement('style');buyerZeroStyleV1462.textContent='.buyer-zero-date-v1462{color:#8392a5}.buyer-zero-date-v1462 input:disabled{background:#f2f5f8!important;color:#8392a5!important}';document.head.append(buyerZeroStyleV1462);
+document.querySelector('.app-version').textContent='V1462';
+document.querySelector('title').textContent='成交管理 V1462・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1462・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
