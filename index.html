@@ -16648,6 +16648,25 @@ document.querySelector('.app-version').textContent='V1454';
 document.querySelector('title').textContent='成交管理 V1454・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1454・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1454');
+/* V1455: minors start with two legal representatives (father and mother); a deliberate removal stays removed. */
+const guardianRowsBeforeV1455=guardianRowsV1452;
+guardianRowsV1452=function(side,row){
+ const guardians=guardianRowsBeforeV1455(side,row);
+ if(row.minor&&!row.guardianDefaultTwoV1455){
+  if(guardians.length===1){
+   if(!String(guardians[0].relation||'').trim())guardians[0].relation='父';
+   guardians.push({id:crypto.randomUUID(),name:'',identity:'',relation:'母',attendance:'present',proxyName:''});
+  }
+  row.guardianDefaultTwoV1455=true;
+ }
+ return guardians;
+};
+const minorGuardianHTMLBeforeV1455=minorGuardianHTMLV1414;
+minorGuardianHTMLV1414=function(side,row,index){guardianRowsV1452(side,row);return minorGuardianHTMLBeforeV1455(side,row,index);};
+document.querySelector('.app-version').textContent='V1455';
+document.querySelector('title').textContent='成交管理 V1455・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1455・彩虹版'},set(){}});
+document.documentElement.classList.add('version-ready-v1455');
 </script>
 </body></html>
 
