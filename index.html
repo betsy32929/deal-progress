@@ -16755,6 +16755,11 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1463';
 document.querySelector('title').textContent='成交管理 V1463・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1463・彩虹版'},set(){}});
+/* V1464: show undecided section-13 print status buttons in pale pink. */
+const pendingPrintStyleV1464=document.createElement('style');pendingPrintStyleV1464.textContent='#s14 .print-status-options:not(:has(.print-done-pill[aria-pressed="true"])) .print-done-pill{background:#fff0f3!important;border-color:#efb7c4!important;color:#a95368!important}';document.head.append(pendingPrintStyleV1464);
+document.querySelector('.app-version').textContent='V1464';
+document.querySelector('title').textContent='成交管理 V1464・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1464・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
