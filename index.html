@@ -16673,6 +16673,32 @@ document.querySelector('.app-version').textContent='V1456';
 document.querySelector('title').textContent='成交管理 V1456・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1456・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1456');
+/* V1457: separate the legal representative's ID from the attending proxy's ID. */
+function normalizeGuardianProxyV1457(side,row,guardian){
+ if(guardian.attendance!=='proxy')return;
+ const proxyGuardian=(row.guardiansV1452||[]).find(item=>item!==guardian&&String(item.name||'').trim()===String(guardian.proxyName||'').trim());
+ if(!guardian.proxyIdentity&&proxyGuardian?.identity)guardian.proxyIdentity=proxyGuardian.identity;
+ if(proxyGuardian?.identity&&guardian.identity===proxyGuardian.identity){
+  guardian.identity='';
+  const oldKey=guardianKeyV1452(side,row,guardian,'identityScan'),newKey=guardianKeyV1452(side,row,guardian,'proxyIdentityScan');
+  if(draft[oldKey]||draft._checkMarks?.[oldKey]){draft[newKey]=!!draft[oldKey];(draft._checkMarks??={})[newKey]=draft._checkMarks?.[oldKey]||'V';}
+ }
+}
+minorGuardianHTMLV1414=function(side,row,index){
+ const guardians=guardianRowsV1452(side,row),zh=side==='seller'?'賣方':'買方';guardians.forEach(guardian=>normalizeGuardianProxyV1457(side,row,guardian));
+ const field=(guardian,name,label,value,placeholder='')=>'<label>'+label+'<input data-guardian-field-v1452="'+name+'" data-guardian-side-v1452="'+side+'" data-party-row-v1452="'+esc(row.id)+'" data-guardian-id-v1452="'+esc(guardian.id)+'" value="'+esc(value||'')+'" placeholder="'+esc(placeholder)+'"></label>';
+ return '<div class="minor-guardian-v1414 minor-guardians-v1452"><div class="guardian-heading-v1452"><strong>法定代理人（'+guardians.length+'人）</strong><button type="button" data-add-guardian-v1452="'+side+'" data-party-row-v1452="'+esc(row.id)+'">＋ 新增法定代理人</button></div>'+guardians.map((guardian,gIndex)=>{
+  const proxy=guardian.attendance==='proxy';
+  return '<div class="guardian-row-v1452 guardian-row-v1457 '+(proxy?'guardian-proxy-v1452':'')+'" data-guardian-row-v1452="'+esc(guardian.id)+'"><b>'+(gIndex+1)+'</b>'+field(guardian,'name','姓名',guardian.name)+field(guardian,'relation','關係',guardian.relation,'父、母')+'<label>到場方式<select data-guardian-field-v1452="attendance" data-guardian-side-v1452="'+side+'" data-party-row-v1452="'+esc(row.id)+'" data-guardian-id-v1452="'+esc(guardian.id)+'"><option value="present" '+(!proxy?'selected':'')+'>本人親簽</option><option value="proxy" '+(proxy?'selected':'')+'>未到場，由他人代理</option></select></label>'+field(guardian,'identity','法定代理人身分證字號',guardian.identity,'請輸入'+(guardian.name||'法定代理人')+'身分證字號')+(proxy?field(guardian,'proxyName','代理人',guardian.proxyName,'代理人姓名')+field(guardian,'proxyIdentity','代理人身分證字號',guardian.proxyIdentity,'請輸入代理人身分證字號'):'')+'<div class="guardian-checks-v1452">'+guardianCheckV1452(side,row,guardian,proxy?'proxyIdentityScan':'identityScan',proxy?'代理人身分證':'法代身分證')+guardianCheckV1452(side,row,guardian,'householdRegistry','戶口名簿')+(proxy?guardianCheckV1452(side,row,guardian,'authorization','授權書'):'')+'</div>'+(guardians.length>1?'<button type="button" class="guardian-remove-v1452" data-remove-guardian-v1452="'+esc(guardian.id)+'" data-guardian-side-v1452="'+side+'" data-party-row-v1452="'+esc(row.id)+'" aria-label="移除此法定代理人">－</button>':'')+'</div>';
+ }).join('')+'</div>';
+};
+document.addEventListener('change',event=>{if(event.target.dataset.guardianFieldV1452!=='attendance'||event.target.value!=='proxy')return;const {side,row,guardian}=guardianContextV1452(event.target);if(row&&guardian)normalizeGuardianProxyV1457(side,row,guardian);},true);
+validateMinorGuardiansV1414=function(showMessage=false){let first=null,label='';for(const [side,rows,zh] of [['seller',draft._sellerRows||[],'賣方'],['buyer',draft._buyerRows||[],'買方']])for(let i=0;i<rows.length;i++){const row=rows[i];if(!row.minor)continue;for(let gIndex=0;gIndex<guardianRowsV1452(side,row).length;gIndex++){const guardian=row.guardiansV1452[gIndex],fields=['name','identity','relation',...(guardian.attendance==='proxy'?['proxyName','proxyIdentity']:[])];for(const fieldName of fields){const selector='[data-guardian-side-v1452="'+side+'"][data-party-row-v1452="'+row.id+'"][data-guardian-id-v1452="'+guardian.id+'"][data-guardian-field-v1452="'+fieldName+'"]',el=document.querySelector(selector),value=String(guardian[fieldName]||'').trim(),bad=!value||((fieldName==='identity'||fieldName==='proxyIdentity')&&!/^[A-Za-z][0-9]{9}$/.test(value));el?.classList.toggle('guardian-invalid-v1414',bad);if(!first&&bad){first=el;label='第 '+(i+1)+' 位'+zh+'的第 '+(gIndex+1)+' 位法定代理人資料未填完整';}}}}if(first&&showMessage){toast(label);first.scrollIntoView({block:'center'});first.focus();}return !first;};
+const guardianStyleV1457=document.createElement('style');guardianStyleV1457.textContent='.guardian-row-v1457{grid-template-columns:24px minmax(125px,.75fr) 80px minmax(190px,1.1fr) minmax(190px,1fr) auto 32px!important}.guardian-row-v1457.guardian-proxy-v1452{grid-template-columns:24px minmax(120px,.7fr) 70px minmax(180px,1fr) minmax(185px,1fr) minmax(110px,.65fr) minmax(185px,1fr) auto 32px!important}.guardian-row-v1457 .guardian-checks-v1452{flex-wrap:wrap}@media(max-width:1400px){.guardian-row-v1457,.guardian-row-v1457.guardian-proxy-v1452{grid-template-columns:repeat(3,minmax(170px,1fr))!important}}';document.head.append(guardianStyleV1457);
+document.querySelector('.app-version').textContent='V1457';
+document.querySelector('title').textContent='成交管理 V1457・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1457・彩虹版'},set(){}});
+document.documentElement.classList.add('version-ready-v1457');
 </script>
 </body></html>
 
