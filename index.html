@@ -16777,6 +16777,27 @@ excelShapeV965=function(item,index){
 document.querySelector('.app-version').textContent='V1465';
 document.querySelector('title').textContent='成交管理 V1465・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1465・彩虹版'},set(){}});
+/* V1466: bind invoice print buttons directly; some Chrome sessions lose the delegated click. */
+const openInvoicePrintBeforeV1466=openInvoicePrint773;
+openInvoicePrint773=function(side,id){
+ const dialog=$('invoice-print-dialog773');
+ if(dialog?.open&&invoiceEditing773?.caseId===draft?.id&&invoiceEditing773?.side===side&&invoiceEditing773?.id===id)return;
+ return openInvoicePrintBeforeV1466.apply(this,arguments);
+};
+function bindInvoicePrintButtonsV1466(root=document){
+ for(const button of root.querySelectorAll?.('[data-invoice-print773]')||[]){
+  if(button.dataset.directPrintV1466)continue;
+  button.dataset.directPrintV1466='1';
+  const open=event=>{event.preventDefault();openInvoicePrint773(button.dataset.invoicePrintSide773,button.dataset.invoicePrint773);};
+  button.addEventListener('pointerup',open);
+  button.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){open(event);}});
+ }
+}
+bindInvoicePrintButtonsV1466();
+new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1)bindInvoicePrintButtonsV1466(node.matches?.('[data-invoice-print773]')?node.parentElement:node);}).observe(document.body,{childList:true,subtree:true});
+document.querySelector('.app-version').textContent='V1466';
+document.querySelector('title').textContent='成交管理 V1466・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1466・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
