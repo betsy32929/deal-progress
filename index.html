@@ -16880,6 +16880,25 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1474';
 document.querySelector('title').textContent='成交管理 V1474・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1474・彩虹版'},set(){}});
+/* V1475: keep the crossed cancellation mark in the empty numeric-amount area of three-part Excel invoices. */
+const excelItemsBeforeV1475=excelItemsFromPrintHTMLV965;
+excelItemsFromPrintHTMLV965=async function(html,options){
+ const items=await excelItemsBeforeV1475.apply(this,arguments);
+ if(options?.sheetName==='發票套印'&&String(options?.invoiceType||'2')==='3'){
+  items.push({field:'amountBlankSlashV1475',text:'',left:86.75,top:38.25,width:25.45,height:23.25,lineV1475:true,flipVV1475:true});
+  items.push({field:'amountBlankCrossV1475',text:'',left:96.10,top:47.65,width:5.10,height:4.60,lineV1475:true});
+ }
+ return items;
+};
+const excelShapeBeforeV1475=excelShapeV965;
+excelShapeV965=function(item,index){
+ if(!item?.lineV1475)return excelShapeBeforeV1475.apply(this,arguments);
+ const emu=mm=>Math.max(0,Math.round(Number(mm||0)*36000)),cx=emu(item.width),cy=emu(item.height),flip=item.flipVV1475?' flipV="1"':'';
+ return '<xdr:absoluteAnchor><xdr:pos x="'+emu(item.left)+'" y="'+emu(item.top)+'"/><xdr:ext cx="'+cx+'" cy="'+cy+'"/><xdr:cxnSp><xdr:nvCxnSpPr><xdr:cNvPr id="'+(index+2)+'" name="Invoice amount cancellation line"/><xdr:cNvCxnSpPr/></xdr:nvCxnSpPr><xdr:spPr><a:xfrm'+flip+'><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom><a:ln w="6350"><a:solidFill><a:srgbClr val="000000"/></a:solidFill></a:ln></xdr:spPr></xdr:cxnSp><xdr:clientData/></xdr:absoluteAnchor>';
+};
+document.querySelector('.app-version').textContent='V1475';
+document.querySelector('title').textContent='成交管理 V1475・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1475・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
