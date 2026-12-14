@@ -16809,6 +16809,22 @@ excelItemsFromPrintHTMLV965=async function(html,options){
 document.querySelector('.app-version').textContent='V1467';
 document.querySelector('title').textContent='成交管理 V1467・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1467・彩虹版'},set(){}});
+/* V1468: recover invoice-row IDs after a cloud refresh replaces case objects while the editor stays open. */
+const openInvoicePrintBeforeV1468=openInvoicePrint773;
+openInvoicePrint773=function(side,id){
+ const rows=invoiceRows(draft,side);let row=rows.find(item=>String(item.id)===String(id));
+ if(!row){
+  const buttons=[...document.querySelectorAll('[data-invoice-print-side773="'+side+'"]')],index=buttons.findIndex(button=>String(button.dataset.invoicePrint773)===String(id));
+  row=index>=0?rows[index]:null;
+  if(row){id=row.id;for(const button of buttons)if(button===buttons[index])button.dataset.invoicePrint773=id;}
+ }
+ if(!row){alert('找不到這筆發票，請重新開啟案件後再按「印」。');return;}
+ if(!canPrintInvoice773(draft,side,row)){alert('這筆發票目前不可列印，請確認不是由配件店開立或已標示作廢／免開。');return;}
+ return openInvoicePrintBeforeV1468.call(this,side,id);
+};
+document.querySelector('.app-version').textContent='V1468';
+document.querySelector('title').textContent='成交管理 V1468・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1468・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
