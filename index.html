@@ -16506,6 +16506,18 @@ excelItemsFromPrintHTMLV965=async function(html,options){
  }
  return items;
 };
+/* V1470: Add the fine leading line before the uppercase amount on three-part invoice Excel exports. */
+const excelItemsBeforeV1470=excelItemsFromPrintHTMLV965;
+excelItemsFromPrintHTMLV965=async function(html,options){
+ const items=await excelItemsBeforeV1470.apply(this,arguments);
+ if(options?.sheetName!=='發票套印'||String(options?.invoiceType||'2')!=='3')return items;
+ const digits=items.filter(item=>/^uppercaseDigit\d+$/.test(item.field)).sort((a,b)=>a.left-b.left);
+ if(digits.length){
+  const first=digits[0],left=15.64;
+  items.push({field:'uppercaseLeadingLineV1470',text:'',left,top:first.top+first.height/2,width:Math.max(3,first.left-left-1.5),height:0,line:true});
+ }
+ return items;
+};
 /* V1443: Format the copied Wang-manager report with fee formulas only for exact 1%-6% fees. */
 const taiReportTextBeforeV1443=taiReportText;
 taiReportText=function(c,result=taiCalculation(c)){
@@ -16829,6 +16841,10 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1469';
 document.querySelector('title').textContent='成交管理 V1469・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1469・彩虹版'},set(){}});
+/* V1470: three-part invoice Excel includes a fine line immediately before the uppercase amount. */
+document.querySelector('.app-version').textContent='V1470';
+document.querySelector('title').textContent='成交管理 V1470・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1470・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
