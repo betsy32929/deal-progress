@@ -16513,7 +16513,8 @@ excelItemsFromPrintHTMLV965=async function(html,options){
  if(options?.sheetName!=='發票套印'||String(options?.invoiceType||'2')!=='3')return items;
  const digits=items.filter(item=>/^uppercaseDigit\d+$/.test(item.field)).sort((a,b)=>a.left-b.left);
  if(digits.length){
-  items.push({field:'uppercaseLeadingLineV1470',text:'',left:32.17,top:85.42,width:13.34,height:0,line:true});
+  const first=digits[0],left=Math.min(32.17,Math.max(15.64,first.left-8));
+  items.push({field:'uppercaseLeadingLineV1470',text:'',left,top:85.42,width:Math.max(3,first.left-left-1),height:0,line:true});
  }
  return items;
 };
@@ -16875,6 +16876,10 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1473';
 document.querySelector('title').textContent='成交管理 V1473・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1473・彩虹版'},set(){}});
+/* V1474: extend the three-part uppercase-amount line to immediately before the first visible digit. */
+document.querySelector('.app-version').textContent='V1474';
+document.querySelector('title').textContent='成交管理 V1474・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1474・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
