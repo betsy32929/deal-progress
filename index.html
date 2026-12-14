@@ -16760,6 +16760,23 @@ const pendingPrintStyleV1464=document.createElement('style');pendingPrintStyleV1
 document.querySelector('.app-version').textContent='V1464';
 document.querySelector('title').textContent='成交管理 V1464・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1464・彩虹版'},set(){}});
+/* V1465: keep two-part invoice numbers on one line and move the uppercase leading line below the characters. */
+const excelItemsBeforeV1465=excelItemsFromPrintHTMLV965;
+excelItemsFromPrintHTMLV965=async function(html,options){
+ const items=await excelItemsBeforeV1465.apply(this,arguments);if(options?.sheetName!=='發票套印'||String(options?.invoiceType||'2')!=='2')return items;
+ for(const item of items){
+  if(!['buyer','notes','uppercaseLeadingLineV1419'].includes(item.field))item.noWrapV1465=true;
+  if(item.field==='uppercaseLeadingLineV1419')item.top=88.05;
+ }
+ return items;
+};
+const excelShapeBeforeV1465=excelShapeV965;
+excelShapeV965=function(item,index){
+ const xml=excelShapeBeforeV1465.apply(this,arguments);return item?.noWrapV1465?xml.replace('<a:bodyPr wrap="square"','<a:bodyPr wrap="none"'):xml;
+};
+document.querySelector('.app-version').textContent='V1465';
+document.querySelector('title').textContent='成交管理 V1465・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1465・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
