@@ -8379,7 +8379,7 @@ function addressParts773(value){
 }
 function invoiceSource773(c,side,row){
  const party=(c[side==='seller'?'_sellerRows':'_buyerRows']||[]).find(p=>p.id===row.recipientId),recipient=invoicePartiesV199(c,side).find(p=>p.id===row.recipientId);
- const taxId=String(row.taxId546||(/^\d{8}$/.test(String(party?.identity||''))?party.identity:'')).trim();let date='';try{date=row.date?parseDate(row.date):'';}catch{}
+ const partyIdentity=String(party?.identity||'').trim(),taxId=String(row.taxId546||(/^\d{8}$/.test(partyIdentity)?partyIdentity:'')).trim();let date='';try{date=row.date?parseDate(row.date):'';}catch{}
  const parts=date.split('-'),type=partnerInvoice546(row)||taxId?'3':'2';
  return {type,serial:String(row.number||''),buyer:row.companyTitle546||recipient?.name||row.recipient||'',taxId,year:parts[0]?String(Number(parts[0])-1911):'',month:parts[1]?String(Number(parts[1])):'',day:parts[2]?String(Number(parts[2])):'',...addressParts773(c.address),item:'服務費',quantity:'',unitPrice:'',total:row.amount===''||row.amount==null?'':String(num(row.amount)),notes:String(c.name||''),taxKind:'taxable',rate:'5'};
 }
@@ -16825,6 +16825,10 @@ openInvoicePrint773=function(side,id){
 document.querySelector('.app-version').textContent='V1468';
 document.querySelector('title').textContent='成交管理 V1468・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1468・彩虹版'},set(){}});
+/* V1469: trim a company buyer's tax ID before deciding between two-part and three-part invoices. */
+document.querySelector('.app-version').textContent='V1469';
+document.querySelector('title').textContent='成交管理 V1469・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1469・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
