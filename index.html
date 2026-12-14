@@ -16845,6 +16845,29 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1470';
 document.querySelector('title').textContent='成交管理 V1470・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1470・彩虹版'},set(){}});
+/* V1471: give the invoice Excel button its own direct handler and visible progress feedback. */
+const invoiceRenderBeforeV1471=invoiceRender773;
+invoiceRender773=function(){
+ const result=invoiceRenderBeforeV1471.apply(this,arguments),dialog=$('invoice-print-dialog773'),button=dialog?.querySelector('[data-ip-print]');
+ if(!button)return result;
+ button.removeAttribute('data-ip-print');button.dataset.ipExcelV1471='';button.textContent='Excel列印';button.title='下載後用 Excel 開啟列印';
+ button.addEventListener('click',async event=>{
+  event.preventDefault();event.stopPropagation();
+  const errorBox=$('ip-error773'),oldText=button.textContent;
+  try{
+   button.disabled=true;button.textContent='正在產生 Excel…';if(errorBox)errorBox.textContent='';
+   const v=invoiceValues773(),setup=invoiceSetup773(v.type),errors=invoicePrintValidation773(v);if(errors.length)throw Error(errors.join('；'));
+   await flushAuto();
+   await downloadExcelPrintV965(invoicePrintHTML773(v,setup),{pageSelector:'.page',contentSelector:'.ink',pageWidth:Number(setup.width),pageHeight:Number(setup.height),paperSize:256,sheetName:'發票套印',invoiceType:v.type},'發票套印-'+(v.serial||draft.name||''));
+   toast('已下載 Excel 發票套印檔');
+  }catch(error){console.error(error);if(errorBox)errorBox.textContent='Excel套印檔產生失敗：'+(error.message||error);}
+  finally{button.disabled=false;button.textContent=oldText;}
+ });
+ return result;
+};
+document.querySelector('.app-version').textContent='V1471';
+document.querySelector('title').textContent='成交管理 V1471・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1471・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
