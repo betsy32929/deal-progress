@@ -16856,8 +16856,8 @@ invoiceRender773=function(){
   try{
    button.disabled=true;button.textContent='正在產生 Excel…';if(errorBox)errorBox.textContent='';
    const v=invoiceValues773(),setup=invoiceSetup773(v.type),errors=invoicePrintValidation773(v);if(errors.length)throw Error(errors.join('；'));
-   await flushAuto();
    await downloadExcelPrintV965(invoicePrintHTML773(v,setup),{pageSelector:'.page',contentSelector:'.ink',pageWidth:Number(setup.width),pageHeight:Number(setup.height),paperSize:256,sheetName:'發票套印',invoiceType:v.type},'發票套印-'+(v.serial||draft.name||''));
+   flushAuto().catch(error=>console.error('發票套印內容背景儲存失敗',error));
    toast('已下載 Excel 發票套印檔');
   }catch(error){console.error(error);if(errorBox)errorBox.textContent='Excel套印檔產生失敗：'+(error.message||error);}
   finally{button.disabled=false;button.textContent=oldText;}
@@ -16871,6 +16871,10 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1472';
 document.querySelector('title').textContent='成交管理 V1472・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1472・彩虹版'},set(){}});
+/* V1473: download invoice Excel immediately; background saving must not clear the preview or cancel the click. */
+document.querySelector('.app-version').textContent='V1473';
+document.querySelector('title').textContent='成交管理 V1473・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1473・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
