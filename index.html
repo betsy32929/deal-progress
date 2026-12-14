@@ -16486,22 +16486,22 @@ excelItemsFromPrintHTMLV965=async function(html,options){
  const items=await excelItemsBeforeV1441.apply(this,arguments);
  if(options?.sheetName!=='發票套印'||String(options?.invoiceType||'2')!=='3')return items;
  const fixed={
-  buyer:[31.89,13.14,69.79,4.14],month:[111.30,18.21,4.45,4.45],day:[120.80,18.21,5.78,4.45],
+  buyer:[31.47,10.18,69.79,4.14],month:[109.39,15.25,4.45,4.45],day:[118.89,15.25,5.78,4.45],
   city:[30.20,23.28,13.24,3.41],district:[49.57,23.28,12.87,3.41],road:[70.39,23.28,10.35,3.41],
   section:[87.83,23.28,6.62,3.41],lane:[100.72,23.28,5.90,3.41],alley:[111.78,23.28,5.90,3.41],
   number:[124.17,23.28,6.02,3.41],subNumber:[135.36,23.28,5.90,3.41],floor:[141.60,23.28,3.01,3.41],room:[148.12,23.28,6.74,3.41],
-  item:[15.64,32.69,38.02,4.03],quantity:[55.47,32.69,13.36,4.03],unitPrice:[70.51,32.69,14.32,4.03],
-  lineAmount:[86.51,32.69,26.83,4.03],notes:[115.39,32.69,42.59,9.21],
-  net:[86.63,58.76,26.71,4.24],tax:[86.63,64.03,26.71,5.28],total:[86.63,70.34,26.71,4.14],taxTick:[48.73,66.72,6.14,3.62]
+  item:[15.64,33.33,38.02,4.03],quantity:[55.47,33.33,13.36,4.03],unitPrice:[70.51,33.33,14.32,4.03],
+  lineAmount:[86.09,33.33,26.83,4.03],notes:[115.39,33.33,42.59,9.21],
+  net:[86.21,62.99,26.71,4.24],tax:[86.21,69.32,26.71,5.28],total:[86.21,76.27,26.71,4.14],taxTick:[48.73,71.80,6.14,3.62]
  };
- const taxIdX=[32.13,37.87,43.62,49.36,55.10,60.85,66.59,72.34];
- const uppercaseSlots=[32.13,41.39,50.65,59.92,69.18,78.44,87.70,96.97,106.23];
+ const taxIdX=[31.71,37.45,43.20,48.94,54.68,60.43,66.17,71.92];
+ const uppercaseSlots=[31.26,40.53,49.80,59.07,68.33,77.59,86.85,96.12,105.38];
  const uppercase=items.filter(item=>/^uppercaseDigit/.test(item.field)),uppercaseStart=Math.max(0,uppercaseSlots.length-uppercase.length);
  let uppercaseIndex=0;
  for(const item of items){
   const box=fixed[item.field];if(box)[item.left,item.top,item.width,item.height]=box;
-  const taxIdMatch=item.field.match(/^taxId(\d)$/);if(taxIdMatch){item.left=taxIdX[Number(taxIdMatch[1])];item.top=17.79;item.width=5.74;item.height=4.45;}
-  if(/^uppercaseDigit/.test(item.field)){item.left=uppercaseSlots[uppercaseStart+uppercaseIndex++];item.top=75.31;item.width=4.45;item.height=4.14;item.align='center';}
+  const taxIdMatch=item.field.match(/^taxId(\d)$/);if(taxIdMatch){item.left=taxIdX[Number(taxIdMatch[1])];item.top=14.83;item.width=5.74;item.height=4.45;}
+  if(/^uppercaseDigit/.test(item.field)){item.left=uppercaseSlots[uppercaseStart+uppercaseIndex++];item.top=83.35;item.width=4.45;item.height=4.14;item.align='center';}
   if(box||taxIdMatch||/^uppercaseDigit/.test(item.field))item.fontPt=10.86;
  }
  return items;
@@ -16513,8 +16513,7 @@ excelItemsFromPrintHTMLV965=async function(html,options){
  if(options?.sheetName!=='發票套印'||String(options?.invoiceType||'2')!=='3')return items;
  const digits=items.filter(item=>/^uppercaseDigit\d+$/.test(item.field)).sort((a,b)=>a.left-b.left);
  if(digits.length){
-  const first=digits[0],left=15.64;
-  items.push({field:'uppercaseLeadingLineV1470',text:'',left,top:first.top+first.height/2,width:Math.max(3,first.left-left-1.5),height:0,line:true});
+  items.push({field:'uppercaseLeadingLineV1470',text:'',left:32.17,top:85.42,width:13.34,height:0,line:true});
  }
  return items;
 };
@@ -16868,6 +16867,10 @@ invoiceRender773=function(){
 document.querySelector('.app-version').textContent='V1471';
 document.querySelector('title').textContent='成交管理 V1471・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1471・彩虹版'},set(){}});
+/* V1472: freeze three-part invoice Excel coordinates to the user-approved workbook. */
+document.querySelector('.app-version').textContent='V1472';
+document.querySelector('title').textContent='成交管理 V1472・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1472・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
