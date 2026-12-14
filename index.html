@@ -16798,6 +16798,17 @@ new MutationObserver(records=>{for(const record of records)for(const node of rec
 document.querySelector('.app-version').textContent='V1466';
 document.querySelector('title').textContent='成交管理 V1466・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1466・彩虹版'},set(){}});
+/* V1467: end the two-part uppercase amount line immediately before its first printed digit. */
+const excelItemsBeforeV1467=excelItemsFromPrintHTMLV965;
+excelItemsFromPrintHTMLV965=async function(html,options){
+ const items=await excelItemsBeforeV1467.apply(this,arguments);if(options?.sheetName!=='發票套印'||String(options?.invoiceType||'2')!=='2')return items;
+ const line=items.find(item=>item.field==='uppercaseLeadingLineV1419'),digits=items.filter(item=>/^uppercaseDigit\d+$/.test(item.field)).sort((a,b)=>a.left-b.left);
+ if(line&&digits.length){const first=digits[0];line.width=Math.max(3,first.left-line.left-1.5);line.top=first.top+first.height/2;}
+ return items;
+};
+document.querySelector('.app-version').textContent='V1467';
+document.querySelector('title').textContent='成交管理 V1467・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1467・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
