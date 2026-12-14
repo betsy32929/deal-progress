@@ -16884,9 +16884,14 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 const excelItemsBeforeV1475=excelItemsFromPrintHTMLV965;
 excelItemsFromPrintHTMLV965=async function(html,options){
  const items=await excelItemsBeforeV1475.apply(this,arguments);
- if(options?.sheetName==='發票套印'&&String(options?.invoiceType||'2')==='3'){
-  items.push({field:'amountBlankSlashV1475',text:'',left:86.75,top:38.25,width:25.45,height:23.25,lineV1475:true,flipVV1475:true});
-  items.push({field:'amountBlankCrossV1475',text:'',left:96.10,top:47.65,width:5.10,height:4.60,lineV1475:true});
+ if(options?.sheetName==='發票套印'){
+  if(String(options?.invoiceType||'2')==='3'){
+   items.push({field:'amountBlankSlashV1475',text:'',left:86.75,top:38.25,width:25.45,height:23.25,lineV1475:true,flipVV1475:true});
+   items.push({field:'amountBlankCrossV1475',text:'',left:96.10,top:47.65,width:5.10,height:4.60,lineV1475:true});
+  }else{
+   items.push({field:'amountBlankSlash2PartV1476',text:'',left:81.80,top:39.65,width:29.30,height:34.25,lineV1475:true,flipVV1475:true});
+   items.push({field:'amountBlankCross2PartV1476',text:'',left:93.55,top:54.20,width:5.65,height:5.15,lineV1475:true});
+  }
  }
  return items;
 };
@@ -16899,6 +16904,10 @@ excelShapeV965=function(item,index){
 document.querySelector('.app-version').textContent='V1475';
 document.querySelector('title').textContent='成交管理 V1475・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1475・彩虹版'},set(){}});
+/* V1476: add the same crossed cancellation mark at the two-part invoice's longer amount area. */
+document.querySelector('.app-version').textContent='V1476';
+document.querySelector('title').textContent='成交管理 V1476・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1476・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
