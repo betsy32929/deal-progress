@@ -16908,6 +16908,20 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1476';
 document.querySelector('title').textContent='成交管理 V1476・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1476・彩虹版'},set(){}});
+/* V1477: use standard blue for every blue label in commission print output. */
+const commissionWordCardBeforeV1477=commissionWordCardV1034;
+commissionWordCardV1034=function(){return commissionWordCardBeforeV1477.apply(this,arguments).replaceAll('125BBA','0000FF').replaceAll('2864FF','0000FF');};
+const commissionWordGrossBeforeV1477=commissionWordGrossParagraphV1040;
+commissionWordGrossParagraphV1040=function(){return commissionWordGrossBeforeV1477.apply(this,arguments).replaceAll('2864FF','0000FF').replaceAll('125BBA','0000FF');};
+const commissionWordSettlementBeforeV1477=commissionWordSettlementRunsV1032;
+commissionWordSettlementRunsV1032=function(){return commissionWordSettlementBeforeV1477.apply(this,arguments).map(run=>run.replaceAll('2864FF','0000FF').replaceAll('125BBA','0000FF'));};
+const commissionSlipsPrintBeforeV1477=commissionSlipsPrintHTML;
+commissionSlipsPrintHTML=function(){return commissionSlipsPrintBeforeV1477.apply(this,arguments).replaceAll('#125bba','#0000ff').replaceAll('#2864ff','#0000ff');};
+const commissionExcelStylesBeforeV1477=commissionExcelStylesV1031;
+commissionExcelStylesV1031=function(){return commissionExcelStylesBeforeV1477.apply(this,arguments).replaceAll('FF2864FF','FF0000FF').replaceAll('FF125BBA','FF0000FF');};
+document.querySelector('.app-version').textContent='V1477';
+document.querySelector('title').textContent='成交管理 V1477・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1477・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
