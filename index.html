@@ -16941,7 +16941,7 @@ function payoutSubnavEntryV1478(id,label,target,side){
  const partner=payoutSubnavPartnerV1478(draft,side);
  if(partner)return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label">'+label+'</span><span class="payout-nav-status-v1478 partner">配件</span></a>';
  const amount=fmt(Math.round(num(draft?.[side+'Fee']))),date=payoutSubnavDateV1478(draft,side);
- return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label">'+label+'</span><span class="payout-nav-amount-v1478">'+esc(amount)+'</span><span class="payout-nav-status-v1478 '+(date?'posted':'pending')+'">'+esc(date?date+'入帳':'尚未入帳')+'</span></a>';
+ return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label">'+label+'</span><span class="payout-nav-amount-v1478">'+esc(amount)+'</span><span class="payout-nav-status-v1478 '+(date?'posted':'pending')+'">'+(date?'<span>'+esc(date)+'</span><span>入帳</span>':'尚未入帳')+'</span></a>';
 }
 mountPayoutSubnavV204=function(){
  const parent=document.querySelector('#nav a[href="#s11"]');if(!parent)return;
@@ -16953,10 +16953,14 @@ mountPayoutSubnavV204=function(){
 };
 const refreshSubnavBadgesBeforeV1478=refreshSubnavBadgesV207;
 refreshSubnavBadgesV207=function(){const result=refreshSubnavBadgesBeforeV1478.apply(this,arguments);mountPayoutSubnavV204();return result;};
-{const s=document.createElement('style');s.id='payout-subnav-summary-v1478';s.textContent='#nav #payout-subnav a{display:grid!important;grid-template-columns:minmax(48px,1fr) auto auto;align-items:center;gap:3px;padding:7px 7px!important;white-space:nowrap}#nav #payout-subnav .nav-item-label{min-width:0;font-size:12px}#nav #payout-subnav .payout-nav-amount-v1478{color:#0000ff!important;font-size:11px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}#nav #payout-subnav .payout-nav-status-v1478{font-size:9px;font-weight:800;text-align:right}#nav #payout-subnav .payout-nav-status-v1478.posted{color:#16805b}#nav #payout-subnav .payout-nav-status-v1478.pending{color:#d62828}#nav #payout-subnav .payout-nav-status-v1478.partner{grid-column:2/4;color:#7444a4;font-size:10px}';document.head.append(s);}
+{const s=document.createElement('style');s.id='payout-subnav-summary-v1478';s.textContent='#nav #payout-subnav a{display:grid!important;grid-template-columns:minmax(48px,1fr) auto auto;align-items:center;gap:3px;padding:7px 7px!important;white-space:nowrap}#nav #payout-subnav .nav-item-label{min-width:0;font-size:12px}#nav #payout-subnav .payout-nav-amount-v1478{color:#0000ff!important;font-size:11px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}#nav #payout-subnav .payout-nav-status-v1478{font-size:9px;font-weight:800;text-align:right}#nav #payout-subnav .payout-nav-status-v1478.posted{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;color:#16805b}#nav #payout-subnav .payout-nav-status-v1478.pending{color:#d62828}#nav #payout-subnav .payout-nav-status-v1478.partner{grid-column:2/4;color:#7444a4;font-size:10px}';document.head.append(s);}
 document.querySelector('.app-version').textContent='V1478';
 document.querySelector('title').textContent='成交管理 V1478・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1478・彩虹版'},set(){}});
+/* V1479: place the receipt label below its company deposit date in the narrow sidebar. */
+document.querySelector('.app-version').textContent='V1479';
+document.querySelector('title').textContent='成交管理 V1479・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1479・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
