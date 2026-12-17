@@ -6923,7 +6923,7 @@ const bubbleRenderBefore527=bubbleRender;bubbleRender=function(){bubbleRenderBef
 const splitRenderBefore527=splitSheetRender;splitSheetRender=function(){splitRenderBefore527();const host=$('split-sheet-dialog').querySelector('.ss-body'),old=document.createElement('div');old.hidden=true;old.className='split-hidden527';while(host.firstChild)old.append(host.firstChild);host.append(old);imageEditor527(host,splitSheetPrintHTML(splitSheetValues()),'split');for(const selector of ['.ss-warning','.ss-gate']){const el=old.querySelector(selector);if(el?.textContent.trim())host.prepend(el);}};
 {const s=document.createElement('style');s.textContent='#voucher-dialog .voucher-scan{filter:none}#bubble-dialog,#split-sheet-dialog{width:min(1060px,96vw)}#bubble-dialog .cp-body,#split-sheet-dialog .ss-body{padding:10px}.image-editor527{max-width:794px;margin:auto}';document.head.append(s);}
 
-const splitPrintBefore527=splitSheetPrintHTML;splitSheetPrintHTML=function(v){const doc=new DOMParser().parseFromString(splitPrintBefore527(v),'text/html');doc.querySelectorAll('.sp-value,.cp-slip td').forEach((el,index)=>{const key='extra:'+Number(v.includeDetails)+':'+index,value=draft._splitSheet?.imageEdits527?.[key];if(value!==undefined)el.textContent=value;});if(!v.includeDetails)doc.querySelectorAll('.sp-page').forEach(page=>{const note=doc.createElement('div');note.className='sp-closing-note-v1481';note.textContent=draft._splitSheet?.closingHandoverNoteV1481||'';note.style.cssText='position:absolute;left:15.17mm;top:129.78mm;width:181.97mm;height:119.94mm;padding:2mm;font-size:19pt;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;color:#000';page.append(note);});return '<!doctype html>'+doc.documentElement.outerHTML;};
+const splitPrintBefore527=splitSheetPrintHTML;splitSheetPrintHTML=function(v){const doc=new DOMParser().parseFromString(splitPrintBefore527(v),'text/html');doc.querySelectorAll('.sp-value,.cp-slip td').forEach((el,index)=>{const key='extra:'+Number(v.includeDetails)+':'+index,value=draft._splitSheet?.imageEdits527?.[key];if(value!==undefined)el.textContent=value;});if(!v.includeDetails)doc.querySelectorAll('.sp-page').forEach(page=>{const note=doc.createElement('div');note.className='sp-closing-note-v1481';note.textContent=draft._splitSheet?.closingHandoverNoteV1481||'';note.style.cssText='position:absolute;left:15.17mm;top:159.78mm;width:181.97mm;height:89.94mm;padding:2mm;font-size:19pt;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;color:#000';page.append(note);});return '<!doctype html>'+doc.documentElement.outerHTML;};
 
 
 const coverPrintBefore528=saleCoverPrintHTML;saleCoverPrintHTML=function(...args){const doc=new DOMParser().parseFromString(coverPrintBefore528.apply(this,args),'text/html');doc.querySelectorAll('[data-auth-option514]').forEach(el=>{const text=el.textContent,mark=doc.createElement('span');mark.className='cover-auth-mark528';mark.textContent=text.slice(0,1);el.replaceChildren(mark,doc.createTextNode(text.slice(1)));});const style=doc.createElement('style');style.textContent='.cover-auth514,.cover-auth514 [data-auth-option514]{color:#000}.cover-auth-mark528{color:#ff0000}[data-auth-note514]{color:#123ab9}@media print{.cover-auth514,.cover-auth514 *{color:#000!important}.cover-auth514 .cover-auth-mark528{color:#ff0000!important}}';doc.head.append(style);return '<!doctype html>'+doc.documentElement.outerHTML;};
@@ -16961,10 +16961,10 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1479';
 document.querySelector('title').textContent='成交管理 V1479・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1479・彩虹版'},set(){}});
-/* V1483: use 19pt text in the large closing/handover box. */
-document.querySelector('.app-version').textContent='V1483';
-document.querySelector('title').textContent='成交管理 V1483・彩虹版';
-Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1483・彩虹版'},set(){}});
+/* V1484: fit the 19pt editor precisely inside the lower closing/handover box. */
+document.querySelector('.app-version').textContent='V1484';
+document.querySelector('title').textContent='成交管理 V1484・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1484・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
