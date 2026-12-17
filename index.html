@@ -16940,8 +16940,8 @@ function payoutSubnavEntryV1478(id,label,target,side){
  target.id=id;
  const partner=payoutSubnavPartnerV1478(draft,side);
  if(partner)return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label">'+label+'</span><span class="payout-nav-status-v1478 partner">配件</span></a>';
- const amount=fmt(Math.round(num(draft?.[side+'Fee']))),date=payoutSubnavDateV1478(draft,side);
- return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label">'+label+'</span><span class="payout-nav-amount-v1478">'+esc(amount)+'</span><span class="payout-nav-status-v1478 '+(date?'posted':'pending')+'">'+(date?'<span>'+esc(date)+'</span><span>入帳</span>':'尚未入帳')+'</span></a>';
+ const amountValue=Math.round(num(draft?.[side+'Fee'])),amount=fmt(amountValue),date=payoutSubnavDateV1478(draft,side),zero=amountValue===0;
+ return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label">'+label+'</span><span class="payout-nav-amount-v1478">'+esc(amount)+'</span><span class="payout-nav-status-v1478 '+(zero?'none':date?'posted':'pending')+'">'+(zero?'無':date?'<span>'+esc(date)+'</span><span>入帳</span>':'尚未入帳')+'</span></a>';
 }
 mountPayoutSubnavV204=function(){
  const parent=document.querySelector('#nav a[href="#s11"]');if(!parent)return;
@@ -16953,7 +16953,7 @@ mountPayoutSubnavV204=function(){
 };
 const refreshSubnavBadgesBeforeV1478=refreshSubnavBadgesV207;
 refreshSubnavBadgesV207=function(){const result=refreshSubnavBadgesBeforeV1478.apply(this,arguments);mountPayoutSubnavV204();return result;};
-{const s=document.createElement('style');s.id='payout-subnav-summary-v1478';s.textContent='#nav #payout-subnav a{display:grid!important;grid-template-columns:minmax(48px,1fr) auto auto;align-items:center;gap:3px;padding:7px 7px!important;white-space:nowrap}#nav #payout-subnav .nav-item-label{min-width:0;font-size:12px}#nav #payout-subnav .payout-nav-amount-v1478{color:#0000ff!important;font-size:11px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}#nav #payout-subnav .payout-nav-status-v1478{font-size:9px;font-weight:800;text-align:right}#nav #payout-subnav .payout-nav-status-v1478.posted{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;color:#16805b}#nav #payout-subnav .payout-nav-status-v1478.pending{color:#d62828}#nav #payout-subnav .payout-nav-status-v1478.partner{grid-column:2/4;color:#7444a4;font-size:10px}';document.head.append(s);}
+{const s=document.createElement('style');s.id='payout-subnav-summary-v1478';s.textContent='#nav #payout-subnav a{display:grid!important;grid-template-columns:minmax(48px,1fr) auto auto;align-items:center;gap:3px;padding:7px 7px!important;white-space:nowrap}#nav #payout-subnav .nav-item-label{min-width:0;font-size:12px}#nav #payout-subnav .payout-nav-amount-v1478{color:#0000ff!important;font-size:11px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}#nav #payout-subnav .payout-nav-status-v1478{font-size:9px;font-weight:800;text-align:right}#nav #payout-subnav .payout-nav-status-v1478.posted{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;color:#16805b}#nav #payout-subnav .payout-nav-status-v1478.pending{color:#d62828}#nav #payout-subnav .payout-nav-status-v1478.none{color:#667085}#nav #payout-subnav .payout-nav-status-v1478.partner{grid-column:2/4;color:#7444a4;font-size:10px}';document.head.append(s);}
 document.querySelector('.app-version').textContent='V1478';
 document.querySelector('title').textContent='成交管理 V1478・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1478・彩虹版'},set(){}});
@@ -16961,10 +16961,10 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1479';
 document.querySelector('title').textContent='成交管理 V1479・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1479・彩虹版'},set(){}});
-/* V1485: use 18pt text in the lower closing/handover box. */
-document.querySelector('.app-version').textContent='V1485';
-document.querySelector('title').textContent='成交管理 V1485・彩虹版';
-Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1485・彩虹版'},set(){}});
+/* V1486: show zero-fee payout status as none instead of pending. */
+document.querySelector('.app-version').textContent='V1486';
+document.querySelector('title').textContent='成交管理 V1486・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1486・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
