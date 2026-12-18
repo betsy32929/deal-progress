@@ -16965,6 +16965,44 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1486';
 document.querySelector('title').textContent='成交管理 V1486・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1486・彩虹版'},set(){}});
+/* V1487: compact the scan checklist for deals dated 2026-10-17 or later. */
+const scanLayoutStartV1487='2026-10-17';
+const scanLayoutItemsV1487={
+ cards:{label:'紅卡＆粉卡',keys:['紅卡','粉卡']},
+ channels:{label:'CH3＆CH4',keys:['CH3','CH4']},
+ post:{label:'製作成交文＆成交圖',keys:['製作成交文＆成交圖']},
+ facebook:{label:'發布臉書曝光',keys:['發布臉書曝光']}
+};
+function scanLayoutEnabledV1487(){return String(draft?.dealDate||'')>=scanLayoutStartV1487;}
+function scanActionV1487(kind){
+ const item=scanLayoutItemsV1487[kind],done=item.keys.every(key=>!!draft[key]);
+ const times=item.keys.map(key=>draft._times?.[key]).filter(Boolean).sort(),last=times[times.length-1]||'';
+ return `<div class="action ${done?'is-done':''}" data-scan-box-v1487="${kind}"><label><input type="checkbox" data-scan-action-v1487="${kind}" ${done?'checked':''}><span>${esc(item.label)}</span></label><div class="action-foot"><span class="status-word">${done?'✓ 完成':'未完成'}</span><span class="last-modified">${last?'最後修改 '+esc(last):'尚無修改紀錄'}</span></div></div>`;
+}
+const groupHTMLBeforeV1487=groupHTML;
+groupHTML=function(group,i){
+ if(group.title!=='掃描歸檔與下架'||!scanLayoutEnabledV1487())return groupHTMLBeforeV1487(group,i);
+ const originalIds=new Set(['紅卡','粉卡','CH3','CH4']);
+ const remaining=group.fields.filter(field=>!originalIds.has(field.id));
+ const facebookButton='<button type="button" class="facebook-copy-v1446" data-facebook-post-v1446 onclick="openFacebookDialogV1461();return false">臉書</button>';
+ const content='<div class="fields">'+scanActionV1487('cards')+scanActionV1487('channels')+remaining.map(fieldHTML).join('')+scanActionV1487('post')+scanActionV1487('facebook')+'</div>';
+ return `<section id="s${i}" style="${styleFor(i)}"><h3 class="section-title-actions-v1446">${String(i+1).padStart(2,'0')}　${esc(group.title)}${facebookButton}</h3>${content}</section>`;
+};
+document.addEventListener('change',event=>{
+ const input=event.target.closest?.('[data-scan-action-v1487]');if(!input)return;
+ const item=scanLayoutItemsV1487[input.dataset.scanActionV1487];if(!item)return;
+ const changedAt=stamp();draft._times??={};
+ for(const key of item.keys){draft[key]=input.checked;draft._times[key]=changedAt;recordCheck(key,input.checked);}
+ const box=input.closest('[data-scan-box-v1487]');
+ box?.classList.toggle('is-done',input.checked);
+ const status=box?.querySelector('.status-word'),modified=box?.querySelector('.last-modified');
+ if(status)status.textContent=input.checked?'✓ 完成':'未完成';
+ if(modified)modified.textContent='最後修改 '+changedAt;
+ dirty=true;scheduleAuto();scheduleNavStatusV187();showCheckOperators();
+});
+document.querySelector('.app-version').textContent='V1487';
+document.querySelector('title').textContent='成交管理 V1487・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1487・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
