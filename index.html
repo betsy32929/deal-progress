@@ -17030,6 +17030,57 @@ drawHomeProgressTabs=function(){
 document.querySelector('.app-version').textContent='V1488';
 document.querySelector('title').textContent='成交管理 V1488・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1488・彩虹版'},set(){}});
+/* V1489: CH3 & CH4 uses direct V / X / blank choices and requires a note for X. */
+const scanActionBeforeV1489=scanActionV1487;
+scanActionV1487=function(kind){
+ if(kind!=='channels')return scanActionBeforeV1489(kind);
+ const key='CH3＆CH4',mark=draft._checkMarks?.[key]||(draft.CH3&&draft.CH4?'V':''),done=mark==='V';
+ const times=['CH3','CH4',key].map(name=>draft._times?.[name]).filter(Boolean).sort(),last=times[times.length-1]||'';
+ const choices=[['V','V'],['X','X'],['','空白']].map(([value,label])=>`<button type="button" data-scan-channel-mark-v1489="${value}" aria-pressed="${mark===value}">${label}</button>`).join('');
+ const note=mark==='X'?`<label class="scan-channel-note-v1489"><span>備註</span><input type="text" data-scan-channel-note-v1489 value="${esc(draft['CH3＆CH4備註']||'')}" placeholder="請輸入未完成原因" autocomplete="off" required></label>`:'';
+ return `<div class="action scan-channel-card-v1489 ${done?'is-done':''} ${mark==='X'?'mark-x':''}" data-scan-box-v1487="channels"><div class="scan-channel-heading-v1489"><b>CH3&amp;CH4</b><div class="scan-channel-choices-v1489">${choices}</div></div><div class="action-foot"><span class="status-word">${done?'✓ 完成':mark==='X'?'X':'未完成'}</span><span class="last-modified">${last?'最後修改 '+esc(last):'尚無修改紀錄'}</span></div>${note}</div>`;
+};
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('[data-scan-channel-mark-v1489]');if(!button)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ if(!currentOperator){pickOperator();return;}
+ const mark=button.dataset.scanChannelMarkV1489??'',changedAt=stamp(),keys=['CH3','CH4'];
+ draft._checkMarks??={};draft._times??={};draft._checkMarks['CH3＆CH4']=mark;draft._times['CH3＆CH4']=changedAt;
+ for(const key of keys){draft[key]=mark==='V';draft._checkMarks[key]=mark;draft._times[key]=changedAt;recordCheck(key,mark==='V');}
+ dirty=true;const box=button.closest('[data-scan-box-v1487="channels"]');if(box)box.outerHTML=scanActionV1487('channels');
+ scheduleNavStatusV187();scheduleAuto();
+ if(mark==='X')requestAnimationFrame(()=>document.querySelector('[data-scan-channel-note-v1489]')?.focus());
+},true);
+document.addEventListener('input',event=>{
+ const input=event.target.closest?.('[data-scan-channel-note-v1489]');if(!input)return;
+ draft['CH3＆CH4備註']=input.value;dirty=true;scheduleAuto();
+});
+{const style=document.createElement('style');style.id='scan-channel-tristate-v1489';style.textContent='.scan-channel-card-v1489{display:flex!important;flex-direction:column;align-items:stretch}.scan-channel-heading-v1489{display:flex;align-items:center;justify-content:space-between;gap:8px}.scan-channel-heading-v1489>b{white-space:nowrap}.scan-channel-choices-v1489{display:flex;gap:4px}.scan-channel-choices-v1489 button{min-width:35px;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:800;background:#fff}.scan-channel-choices-v1489 button[data-scan-channel-mark-v1489="V"][aria-pressed="true"]{color:#176e45;background:#dff4e8;border-color:#62ad82}.scan-channel-choices-v1489 button[data-scan-channel-mark-v1489="X"][aria-pressed="true"]{color:#b12f43;background:#ffe5e9;border-color:#df7180}.scan-channel-choices-v1489 button[data-scan-channel-mark-v1489=""][aria-pressed="true"]{color:#53677d;background:#e9eef4;border-color:#9dacbd}.scan-channel-card-v1489.mark-x{background:#fff1f3!important;border-color:#ed9aa7!important}.scan-channel-note-v1489{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px;margin-top:8px;color:#a92d40;font-size:12px;font-weight:700}.scan-channel-note-v1489 input{width:100%;min-width:0;height:32px;padding:5px 8px;background:#fff!important;color:#18283a;font-size:13px}';document.head.append(style);}
+document.querySelector('.app-version').textContent='V1489';
+document.querySelector('title').textContent='成交管理 V1489・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1489・彩虹版'},set(){}});
+/* V1490: current-month deals include archived cases; Facebook tab appears first. */
+isCurrentMonthDeal=function(c,month=dashboardChosenMonth()){
+ return !pendingCase713(c)&&String(c?.dealDate||'').startsWith(month+'-');
+};
+const drawHomeProgressTabsBeforeV1490=drawHomeProgressTabs;
+drawHomeProgressTabs=function(){
+ const result=drawHomeProgressTabsBeforeV1490.apply(this,arguments),host=$('home-progress-tabs');if(!host)return result;
+ const facebook=host.querySelector('[data-home-progress-tab="facebook1488"]'),monthly=host.querySelector('[data-home-progress-tab="currentMonth"]');
+ if(facebook&&monthly)monthly.before(facebook);
+ return result;
+};
+const navSectionCompleteBeforeV1490=navSectionCompleteV187;
+navSectionCompleteV187=function(section){
+ if(section.querySelector('[data-scan-box-v1487="channels"]')){
+  const mark=draft._checkMarks?.['CH3＆CH4']||(draft.CH3&&draft.CH4?'V':'');
+  if(!mark||(mark==='X'&&!String(draft['CH3＆CH4備註']||'').trim()))return false;
+ }
+ return navSectionCompleteBeforeV1490.apply(this,arguments);
+};
+document.querySelector('.app-version').textContent='V1490';
+document.querySelector('title').textContent='成交管理 V1490・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1490・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
