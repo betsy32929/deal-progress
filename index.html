@@ -17003,6 +17003,33 @@ document.addEventListener('change',event=>{
 document.querySelector('.app-version').textContent='V1487';
 document.querySelector('title').textContent='成交管理 V1487・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1487・彩虹版'},set(){}});
+/* V1488: replace the closing/split home tab with a glowing Facebook work filter. */
+function facebookPendingV1488(c){
+ return !c?.archived&&String(c?.dealDate||'')>=scanLayoutStartV1487&&(!c['製作成交文＆成交圖']||!c['發布臉書曝光']);
+}
+const matchesHomeProgressBeforeV1488=matchesHomeProgressTab;
+matchesHomeProgressTab=function(c){
+ if(!archivedView&&homeProgressTab==='facebook1488')return facebookPendingV1488(c);
+ return matchesHomeProgressBeforeV1488.apply(this,arguments);
+};
+const drawHomeProgressTabsBeforeV1488=drawHomeProgressTabs;
+drawHomeProgressTabs=function(){
+ const result=drawHomeProgressTabsBeforeV1488.apply(this,arguments),host=$('home-progress-tabs');if(!host)return result;
+ host.querySelector('[data-home-progress-tab="closingSplit827"]')?.remove();
+ $('filter')?.querySelector('option[value="結案完成等拆帳"]')?.remove();
+ if(archivedView)return result;
+ const count=state.cases.filter(facebookPendingV1488).length,button=document.createElement('button');
+ button.type='button';button.dataset.homeProgressTab='facebook1488';button.setAttribute('role','tab');
+ button.setAttribute('aria-selected',String(homeProgressTab==='facebook1488'));
+ button.className=count?'facebook-pending-v1488':'';
+ button.innerHTML='臉書 <small>'+count+'</small>';
+ button.title='製作成交文＆成交圖、發布臉書曝光，任一尚未完成的案件';
+ host.append(button);return result;
+};
+{const style=document.createElement('style');style.id='facebook-home-tab-v1488';style.textContent='@keyframes facebookGlowV1488{0%,100%{background:#fff4d9;box-shadow:0 0 0 1px #e7b951,0 0 4px #ffd75a55;color:#8a5600}50%{background:#ffe08a;box-shadow:0 0 0 2px #f0aa18,0 0 14px #ffbf2f;color:#6f4000}}#home-progress-tabs [data-home-progress-tab="facebook1488"]{border-color:#d8b35f;background:#fff8e7;color:#815700}#home-progress-tabs [data-home-progress-tab="facebook1488"].facebook-pending-v1488{animation:facebookGlowV1488 1.15s ease-in-out infinite;font-weight:800}#home-progress-tabs [data-home-progress-tab="facebook1488"][aria-selected="true"]{background:#f3b82f!important;border-color:#c58900!important;color:#573500!important}';document.head.append(style);}
+document.querySelector('.app-version').textContent='V1488';
+document.querySelector('title').textContent='成交管理 V1488・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1488・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
