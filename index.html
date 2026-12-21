@@ -17229,6 +17229,24 @@ actualReferenceResults=function(result){const output=actualReferenceResultsBefor
 document.querySelector('.app-version').textContent='V1503';
 document.querySelector('title').textContent='成交管理 V1503・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1503・彩虹版'},set(){}});
+/* V1504: clear a stale invoice-image warning after its number is present in the refreshed index. */
+function clearResolvedInvoiceImageAlertV1504(){
+ const alert=$('invoice-image-alert823');if(!alert||alert.hidden)return;
+ const message=String($('invoice-image-alert-text823')?.textContent||''),match=message.match(/[A-Za-z]{2}\d{8}/);
+ if(!match||invoiceImageLinks447(match[0]).length)alert.hidden=true;
+}
+const paintInvoiceImagesBeforeV1504=paintInvoiceImages447;
+paintInvoiceImages447=function(){const result=paintInvoiceImagesBeforeV1504.apply(this,arguments);clearResolvedInvoiceImageAlertV1504();return result;};
+const showInvoiceImageAlertBeforeV1504=showInvoiceImageAlertV823;
+showInvoiceImageAlertV823=function(message){
+ const match=String(message||'').match(/[A-Za-z]{2}\d{8}/);
+ if(match&&invoiceImageLinks447(match[0]).length){const alert=ensureInvoiceImageAlertV823();if(alert)alert.hidden=true;return;}
+ return showInvoiceImageAlertBeforeV1504.apply(this,arguments);
+};
+clearResolvedInvoiceImageAlertV1504();
+document.querySelector('.app-version').textContent='V1504';
+document.querySelector('title').textContent='成交管理 V1504・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1504・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
