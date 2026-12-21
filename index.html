@@ -17106,8 +17106,9 @@ excelItemsFromPrintHTMLV965=async function(html,options){
    const roadBox=String(options?.invoiceType||'2')==='3'?{left:70.39,width:10.35}:{left:68.82,width:10.71};
    item.left=roadBox.left;item.width=roadBox.width;item.align='center';
    const characters=[...String(item.text||'').trim()];
-   if(characters.length>3){
-    const text=characters.join(''),match=text.match(/^(.+?)([零〇一二三四五六七八九十百千兩]+)$/),lines=[];
+   const text=characters.join(''),match=text.match(/^(.+?)([零〇一二三四五六七八九十百千兩]+)$/);
+   if(match||characters.length>3){
+    const lines=[];
     if(match){const prefix=[...match[1]];for(let index=0;index<prefix.length;index+=3)lines.push(prefix.slice(index,index+3).join(''));lines.push(match[2]);}
     else for(let index=0;index<characters.length;index+=3)lines.push(characters.slice(index,index+3).join(''));
     item.text=lines.join('\n');item.height=city.height*lines.length;item.fontPt=city.fontPt||item.fontPt;
@@ -17131,6 +17132,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1496';
 document.querySelector('title').textContent='成交管理 V1496・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1496・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1497';
+document.querySelector('title').textContent='成交管理 V1497・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1497・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
