@@ -17101,7 +17101,7 @@ excelItemsFromPrintHTMLV965=async function(html,options){
  for(const item of items){
   if(!addressFields.has(item.field))continue;
   item.top=city.top;item.height=city.height;
-  if(item.field==='city'&&buyer)item.left=buyer.left;
+  if(item.field==='city'&&buyer){item.left=buyer.left;item.align='left';}
   if(item.field==='road'){
    const roadBox=String(options?.invoiceType||'2')==='3'?{left:70.39,width:10.35}:{left:68.82,width:10.71};
    item.left=roadBox.left;item.width=roadBox.width;item.align='center';
@@ -17128,6 +17128,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1495';
 document.querySelector('title').textContent='成交管理 V1495・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1495・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1496';
+document.querySelector('title').textContent='成交管理 V1496・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1496・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
