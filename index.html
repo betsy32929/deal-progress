@@ -17283,6 +17283,22 @@ incomeVoucherButtons733=function(){const output=incomeVoucherButtonsBeforeV1507.
 document.querySelector('.app-version').textContent='V1507';
 document.querySelector('title').textContent='成交管理 V1507・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1507・彩虹版'},set(){}});
+/* V1508: save personal confirmation notes through the current stable autosave path. */
+document.addEventListener('change',async event=>{
+ const input=event.target.closest?.('[data-personal-confirm-edit-v1287]');if(!input)return;
+ event.stopImmediatePropagation();
+ const id=String(input.dataset.personalConfirmEditV1287||''),value=input.value,status=input.parentElement?.querySelector('.personal-confirm-saved-v1287');
+ if(status)status.textContent='儲存中…';
+ try{
+  if(draft&&String(draft.id)===id){draft._personalConfirmNoteV1287=value;dirty=true;checkpointAuto();await flushAuto();}
+  else{await flushAuto();const next=structuredClone(state),c=next.cases.find(item=>String(item.id)===id);if(!c)throw Error('找不到案件');c._personalConfirmNoteV1287=value;c.updatedAt=nowStamp();await persist(next);state=next;}
+  document.querySelectorAll('[data-personal-confirm-edit-v1287]').forEach(el=>{if(el!==input&&String(el.dataset.personalConfirmEditV1287)===id)el.value=value;});
+  if(status)status.textContent='已儲存';
+ }catch(error){console.error(error);if(status)status.textContent='儲存失敗，文字已保留';}
+},true);
+document.querySelector('.app-version').textContent='V1508';
+document.querySelector('title').textContent='成交管理 V1508・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1508・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
