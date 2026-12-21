@@ -17264,6 +17264,16 @@ setTimeout(refreshLinB9VoucherControlsV1505,200);
 document.querySelector('.app-version').textContent='V1505';
 document.querySelector('title').textContent='成交管理 V1505・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1505・彩虹版'},set(){}});
+/* V1506: show the two tiered commission rates in B9 personal performance. */
+const personalSplitPercentBeforeV1506=personalSplitPercent450;
+personalSplitPercent450=function(c,name){
+ if(linB9TierCaseV1501(c)&&String(name||'').trim()==='林志銘')return '52%+55%';
+ return personalSplitPercentBeforeV1506.apply(this,arguments);
+};
+syncCaseLinkedListsV1362?.();
+document.querySelector('.app-version').textContent='V1506';
+document.querySelector('title').textContent='成交管理 V1506・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1506・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
