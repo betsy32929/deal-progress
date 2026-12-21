@@ -17163,6 +17163,38 @@ actualCalculate=function(c=draft){
 document.querySelector('.app-version').textContent='V1500';
 document.querySelector('title').textContent='成交管理 V1500・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1500・彩虹版'},set(){}});
+/* V1501: one-case tiered commission for 林志銘 on 麻豆港子尾 B9 only. */
+function linB9TierCaseV1501(c=draft){
+ return !!c&&String(c.name||'').includes('麻豆港子尾鄉村風湖光大地坪雙車墅B9')&&String(c.address||'').includes('港子尾39之9號');
+}
+const linB9TierFormulaV1501='300,000 × 52% ＝ 156,000\n33,000 × 55% ＝ 18,150';
+const linB9TierSplitV1501='156,000 ＋ 18,150 ＝ 174,150\n174,150 － 公基金 2,000 ＝ 172,150';
+const actualCalculateBeforeV1501=actualCalculate;
+actualCalculate=function(c=draft){
+ const result=actualCalculateBeforeV1501.apply(this,arguments);if(!linB9TierCaseV1501(c)||result.errors.length)return result;
+ const person=result.people.find(row=>String(row.name||'').trim()==='林志銘');if(!person)return result;
+ person.amount=333000;person.commission=174150;person.fund=2000;person.tax=0;person.payout=172150;person.beforeAdvance=172150;
+ result.ownGross=333000;result.fund=2000;result.company=158850;result.payout=result.people.reduce((sum,row)=>sum+num(row.payout),0);
+ result.pending=result.pending.filter(text=>!String(text).startsWith('林志銘（'));
+ result.specialLinB9V1501=true;return result;
+};
+const actualReferenceResultsBeforeV1501=actualReferenceResults;
+actualReferenceResults=function(result){
+ const output=actualReferenceResultsBeforeV1501.apply(this,arguments);if(!result?.specialLinB9V1501)return output;
+ const person=result.people.find(row=>String(row.name||'').trim()==='林志銘'),rows=[...($('ac-result-rows')?.querySelectorAll('tr')||[])],row=rows[result.people.indexOf(person)];
+ if(row)row.innerHTML='<th>林志銘</th><td>'+linB9TierFormulaV1501.replace(/\n/g,'<br>')+'</td><td>'+actualMoney(333000)+'</td><td>'+linB9TierSplitV1501.replace(/\n/g,'<br>')+'</td><td><strong>'+actualMoney(172150)+'</strong></td>';
+ if($('ac-totals'))$('ac-totals').innerHTML='<span>我方實際業績 <b>'+actualMoney(333000)+'</b></span><span>公司佣收 <b>'+actualMoney(158850)+'</b></span><span>公基金 <b>'+actualMoney(2000)+'</b></span><span>稅金合計 <b>'+actualMoney(result.invoiceTax)+'</b></span><span>人員實領合計 <b>'+actualMoney(result.payout)+'</b></span>';
+ return output;
+};
+const splitSheetDefaultsBeforeV1501=splitSheetDefaults;
+splitSheetDefaults=function(){
+ const value=splitSheetDefaultsBeforeV1501.apply(this,arguments);if(!linB9TierCaseV1501())return value;
+ const row=value.rows.find(item=>String(item.name||'').trim()==='林志銘');if(row){row.calculation=linB9TierFormulaV1501;row.amount='333,000';row.split=linB9TierSplitV1501;row.payout='172,150';}
+ value.total='333,000';value.company='158,850';value.fund='2,000';return value;
+};
+document.querySelector('.app-version').textContent='V1501';
+document.querySelector('title').textContent='成交管理 V1501・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1501・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
