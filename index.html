@@ -17209,6 +17209,26 @@ voucherValues=function(kind=voucherEditing){
 document.querySelector('.app-version').textContent='V1502';
 document.querySelector('title').textContent='成交管理 V1502・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1502・彩虹版'},set(){}});
+/* V1503: keep the original voucher status and print controls beside B9 accounting totals. */
+function ensureLinB9VoucherControlsV1503(result=actualCalculate(draft)){
+ if(!linB9TierCaseV1501()||!result?.specialLinB9V1501)return;
+ const host=$('ac-totals');if(!host)return;
+ for(const [key,label,amount]of [['company','公司佣收',158850],['fund','公基金',2000]]){
+  const row=[...host.children].find(el=>String(el.textContent||'').trim().startsWith(label));if(!row)continue;
+  const saved=draft._incomeIssued733?.[key],done=!!saved?.done&&Number(saved.amount)===amount;
+  let issued=row.querySelector('[data-income-issued733="'+key+'"]');
+  if(!issued){issued=document.createElement('button');issued.type='button';issued.className='income-issued733';issued.dataset.incomeIssued733=key;issued.setAttribute('aria-label',label+'已開收入傳票');row.append(issued);}
+  issued.dataset.amount733=String(amount);issued.setAttribute('aria-pressed',String(done));issued.textContent=(done?'✓ ':'')+'已開收入傳票';issued.title=done?'取消已開收入傳票註記':'標記此金額已開收入傳票';
+  let print=row.querySelector('[data-income-print737="'+key+'"]');
+  if(!print){print=document.createElement('button');print.type='button';print.className='income-issued733';print.dataset.incomePrint737=key;print.dataset.voucherOpen='income';print.textContent='列印';print.title='開啟列印收入傳票';print.setAttribute('aria-label',label+'列印收入傳票');issued.after(print);}
+ }
+ if(typeof syncExtraExpenses1110==='function')syncExtraExpenses1110();
+}
+const actualReferenceResultsBeforeV1503=actualReferenceResults;
+actualReferenceResults=function(result){const output=actualReferenceResultsBeforeV1503.apply(this,arguments);if(result?.specialLinB9V1501){ensureLinB9VoucherControlsV1503(result);requestAnimationFrame(()=>ensureLinB9VoucherControlsV1503(result));setTimeout(()=>ensureLinB9VoucherControlsV1503(result),100);}return output;};
+document.querySelector('.app-version').textContent='V1503';
+document.querySelector('title').textContent='成交管理 V1503・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1503・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
