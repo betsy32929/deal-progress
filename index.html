@@ -17327,6 +17327,27 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1510';
 document.querySelector('title').textContent='成交管理 V1510・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1510・彩虹版'},set(){}});
+/* V1511: show the direction, net settlement amount and paid date for partner-store buyer money. */
+function storeFlowSubnavDateV1511(c,meta){
+ const raw=String(meta.incoming?c?.['買方出款完成日期']:(c?._storeFlow1342?.buyer?.requestDate||c?.['買方出款完成日期'])||'').trim();
+ if(!raw)return '';
+ try{return homeDateV182(parseDate(raw));}catch{return raw;}
+}
+const payoutSubnavEntryBeforeV1511=payoutSubnavEntryV1478;
+payoutSubnavEntryV1478=function(id,label,target,side){
+ const meta=side==='buyer'?storeFlowPayoutMetaV1340(draft):null,result=meta?actualCalculate(draft):null,difference=Math.abs(Number(result?.settlement?.difference||0));
+ if(!target||!meta||meta.targetSide!=='buyer'||!(difference>0))return payoutSubnavEntryBeforeV1511.apply(this,arguments);
+ target.id=id;
+ const amount=fmt(Math.round(difference)),date=storeFlowSubnavDateV1511(draft,meta);
+ const direction=meta.incoming?'<span class="payout-flow-black-v1511">跟銷售店</span><span class="payout-flow-red-v1511">請款</span>':'<span class="payout-flow-red-v1511">給</span><span class="payout-flow-black-v1511">銷售店</span><span class="payout-flow-red-v1511">款</span>';
+ const status=meta.incoming?(date?'<span>'+esc(date)+'</span><span>入帳</span>':'尚未入帳'):(date?'<span>'+esc(date)+'</span><span>給款</span>':'尚未給款');
+ return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label payout-flow-label-v1511">'+direction+'</span><span class="payout-nav-amount-v1478">'+esc(amount)+'</span><span class="payout-nav-status-v1478 '+(date?'posted':'pending')+'">'+status+'</span></a>';
+};
+{const style=document.createElement('style');style.id='payout-flow-direction-v1511';style.textContent='#nav #payout-subnav .payout-flow-label-v1511{display:inline-flex;align-items:center;white-space:nowrap}.payout-flow-black-v1511{color:#17202b}.payout-flow-red-v1511{color:#d62828;font-weight:800}';document.head.append(style);}
+mountPayoutSubnavV204();
+document.querySelector('.app-version').textContent='V1511';
+document.querySelector('title').textContent='成交管理 V1511・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1511・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
