@@ -17179,11 +17179,15 @@ actualCalculate=function(c=draft){
  result.specialLinB9V1501=true;return result;
 };
 const actualReferenceResultsBeforeV1501=actualReferenceResults;
+function linB9IncomeButtonsHTMLV1507(key,label,amount){
+ const saved=draft._incomeIssued733?.[key],done=!!saved?.done&&Number(saved.amount)===amount;
+ return ' <button type="button" class="income-issued733" data-income-issued733="'+key+'" data-amount733="'+amount+'" aria-pressed="'+done+'" aria-label="'+label+'已收傳票">'+(done?'✓ ':'')+'已收傳票</button> <button type="button" class="income-issued733" data-income-print737="'+key+'" data-voucher-open="income" aria-label="'+label+'列印收入傳票">列印</button>';
+}
 actualReferenceResults=function(result){
  const output=actualReferenceResultsBeforeV1501.apply(this,arguments);if(!result?.specialLinB9V1501)return output;
  const person=result.people.find(row=>String(row.name||'').trim()==='林志銘'),rows=[...($('ac-result-rows')?.querySelectorAll('tr')||[])],row=rows[result.people.indexOf(person)];
  if(row)row.innerHTML='<th>林志銘</th><td>'+linB9TierFormulaV1501.replace(/\n/g,'<br>')+'</td><td>'+actualMoney(333000)+'</td><td>'+linB9TierSplitV1501.replace(/\n/g,'<br>')+'</td><td><strong>'+actualMoney(172150)+'</strong></td>';
- if($('ac-totals'))$('ac-totals').innerHTML='<span>我方實際業績 <b>'+actualMoney(333000)+'</b></span><span>公司佣收 <b>'+actualMoney(158850)+'</b></span><span>公基金 <b>'+actualMoney(2000)+'</b></span><span>稅金合計 <b>'+actualMoney(result.invoiceTax)+'</b></span><span>人員實領合計 <b>'+actualMoney(result.payout)+'</b></span>';
+ if($('ac-totals'))$('ac-totals').innerHTML='<span>我方實際業績 <b>'+actualMoney(333000)+'</b></span><span>公司佣收 <b>'+actualMoney(158850)+'</b>'+linB9IncomeButtonsHTMLV1507('company','公司佣收',158850)+'</span><span>公基金 <b>'+actualMoney(2000)+'</b>'+linB9IncomeButtonsHTMLV1507('fund','公基金',2000)+'</span><span>稅金合計 <b>'+actualMoney(result.invoiceTax)+'</b></span><span>人員實領合計 <b>'+actualMoney(result.payout)+'</b></span>';
  return output;
 };
 const splitSheetDefaultsBeforeV1501=splitSheetDefaults;
@@ -17274,6 +17278,11 @@ syncCaseLinkedListsV1362?.();
 document.querySelector('.app-version').textContent='V1506';
 document.querySelector('title').textContent='成交管理 V1506・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1506・彩虹版'},set(){}});
+const incomeVoucherButtonsBeforeV1507=incomeVoucherButtons733;
+incomeVoucherButtons733=function(){const output=incomeVoucherButtonsBeforeV1507.apply(this,arguments);if(linB9TierCaseV1501())queueMicrotask(refreshLinB9VoucherControlsV1505);return output;};
+document.querySelector('.app-version').textContent='V1507';
+document.querySelector('title').textContent='成交管理 V1507・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1507・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
