@@ -17109,9 +17109,9 @@ excelItemsFromPrintHTMLV965=async function(html,options){
    const text=characters.join(''),match=text.match(/^(.+?)([零〇一二三四五六七八九十百千兩]+)$/);
    if(match||characters.length>3){
     const lines=[];
-    if(match){const prefix=[...match[1]];for(let index=0;index<prefix.length;index+=3)lines.push(prefix.slice(index,index+3).join(''));lines.push(match[2]);}
-    else for(let index=0;index<characters.length;index+=3)lines.push(characters.slice(index,index+3).join(''));
-    item.text=lines.join('\n');item.height=city.height*lines.length;item.fontPt=city.fontPt||item.fontPt;
+    if(match){const prefix=[...match[1]];if(prefix.length<=4)lines.push(prefix.join(''));else for(let index=0;index<prefix.length;index+=3)lines.push(prefix.slice(index,index+3).join(''));lines.push(match[2]);}
+    else if(characters.length<=4)lines.push(text);else for(let index=0;index<characters.length;index+=3)lines.push(characters.slice(index,index+3).join(''));
+    const longest=Math.max(...lines.map(line=>[...line].length));item.text=lines.join('\n');item.height=city.height*lines.length;item.fontPt=(city.fontPt||item.fontPt||10.86)*Math.min(1,3/longest);
    }
   }
  }
@@ -17135,6 +17135,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1497';
 document.querySelector('title').textContent='成交管理 V1497・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1497・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1498';
+document.querySelector('title').textContent='成交管理 V1498・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1498・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
