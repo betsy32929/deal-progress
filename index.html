@@ -17142,6 +17142,27 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1499';
 document.querySelector('title').textContent='成交管理 V1499・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1499・彩虹版'},set(){}});
+/* V1500: split burden inputs are the total source; remove the confirmed B9 legacy 33,300 residue. */
+function normalizeBurdenTotalV1500(c){
+ if(!c)return false;
+ const explicit=c._burdenInvoiceAmounts955&&typeof c._burdenInvoiceAmounts955==='object';
+ const b9=String(c.name||'').includes('麻豆港子尾鄉村風湖光大地坪雙車墅B9')&&String(c.address||'').includes('港子尾39之9號')&&num(c.taiBurden)===33300;
+ if(!explicit&&!b9)return false;
+ const amounts=explicit?burdenInvoiceAmountsV955(c):{seller:0,buyer:0},total=num(amounts.seller)+num(amounts.buyer);
+ if(num(c.taiBurden)===total)return false;
+ c.taiBurden=total;c._burdenText676=String(total);
+ if(b9&&total===0){c._burdenInvoiceAmounts955={seller:0,buyer:0};c._burdenInvoiceText956={seller:'0',buyer:'0'};}
+ return true;
+}
+const actualCalculateBeforeV1500=actualCalculate;
+actualCalculate=function(c=draft){
+ const changed=normalizeBurdenTotalV1500(c),result=actualCalculateBeforeV1500.apply(this,arguments);
+ if(changed&&c===draft){dirty=true;queueMicrotask(scheduleAuto);}
+ return result;
+};
+document.querySelector('.app-version').textContent='V1500';
+document.querySelector('title').textContent='成交管理 V1500・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1500・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
