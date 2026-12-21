@@ -17096,13 +17096,15 @@ excelItemsFromPrintHTMLV965=async function(html,options){
  if(options?.sheetName!=='發票套印')return items;
  const city=items.find(item=>item.field==='city')||items.find(item=>item.field==='district');
  if(!city)return items;
+ const buyer=items.find(item=>item.field==='buyer');
  const addressFields=new Set(['city','district','road','section','lane','alley','number','subNumber','floor','room']);
  for(const item of items){
   if(!addressFields.has(item.field))continue;
   item.top=city.top;item.height=city.height;
+  if(item.field==='city'&&buyer)item.left=buyer.left;
   if(item.field==='road'){
-   const length=[...String(item.text||'').trim()].length;
-   if(length>3)item.fontPt=Math.max(7,(city.fontPt||item.fontPt||10.86)*3/length);
+   const characters=[...String(item.text||'').trim()];
+   if(characters.length>3){item.text=[];for(let index=0;index<characters.length;index+=3)item.text.push(characters.slice(index,index+3).join(''));item.text=item.text.join('\n');item.height=city.height*Math.ceil(characters.length/3);item.fontPt=city.fontPt||item.fontPt;}
   }
  }
  return items;
@@ -17110,6 +17112,9 @@ excelItemsFromPrintHTMLV965=async function(html,options){
 document.querySelector('.app-version').textContent='V1492';
 document.querySelector('title').textContent='成交管理 V1492・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1492・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1493';
+document.querySelector('title').textContent='成交管理 V1493・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1493・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
