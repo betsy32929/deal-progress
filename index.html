@@ -17306,10 +17306,10 @@ function linB9VoucherPanelV1509(){
  let panel=$('lin-b9-vouchers-v1509');
  if(!panel){panel=document.createElement('div');panel.id='lin-b9-vouchers-v1509';totals.after(panel);}
  else if(panel.previousElementSibling!==totals)totals.after(panel);
- const incomeRow=(key,label,amount)=>{const saved=draft._incomeIssued733?.[key],done=!!saved?.done&&Number(saved.amount)===amount;return '<div class="lin-b9-voucher-row-v1509"><b>'+label+'</b><strong>'+actualMoney(amount)+'</strong><button type="button" class="income-issued733" data-income-issued733="'+key+'" data-amount733="'+amount+'" aria-pressed="'+done+'">'+(done?'✓ ':'')+'已收傳票</button><button type="button" class="income-issued733" data-income-print737="'+key+'" data-voucher-open="income">列印</button></div>';};
+ const incomeRow=(key,label,amount)=>{const saved=draft._incomeIssued733?.[key],done=!!saved?.done&&Number(saved.amount)===amount;return '<div class="lin-b9-voucher-row-v1509"><b>'+label+'</b><strong>'+actualMoney(amount)+'</strong><button type="button" class="income-issued733" data-income-issued733="'+key+'" data-amount733="'+amount+'" aria-pressed="'+done+'">'+(done?'✓ ':'')+'已開傳票</button><button type="button" class="income-issued733" data-income-print737="'+key+'" data-voucher-open="income">列印</button></div>';};
  const intro=extraExpenses1110().find(row=>Number(extraExpenseAmount1110(row.formula))===16650)||extraExpenses1110().find(row=>String(row.type||'').includes('介紹'));
  const introId=intro?String(intro.id):'',introDone=!!intro?.voucherIssued;
- const introRow='<div class="lin-b9-voucher-row-v1509"><b>介紹金</b><strong>'+actualMoney(16650)+'</strong>'+(intro?'<button type="button" class="extra-issued1111" data-extra-expense-issued1111="'+esc(introId)+'" aria-pressed="'+introDone+'">'+(introDone?'✓ ':'')+'已收傳票</button><button type="button" class="extra-voucher1110" data-extra-expense-voucher1110="'+esc(introId)+'" data-voucher-open="expenseBo">列印</button>':'<span class="lin-b9-voucher-missing-v1509">尚未建立介紹金支出項目</span>')+'</div>';
+ const introRow='<div class="lin-b9-voucher-row-v1509"><b>介紹金</b><strong>'+actualMoney(16650)+'</strong>'+(intro?'<button type="button" class="extra-issued1111" data-extra-expense-issued1111="'+esc(introId)+'" aria-pressed="'+introDone+'">'+(introDone?'✓ ':'')+'已開傳票</button><button type="button" class="extra-voucher1110" data-extra-expense-voucher1110="'+esc(introId)+'" data-voucher-open="expenseBo">列印</button>':'<span class="lin-b9-voucher-missing-v1509">尚未建立介紹金支出項目</span>')+'</div>';
  const html=incomeRow('company','公司佣收',158850)+incomeRow('fund','公基金',2000)+introRow;
  if(panel.innerHTML!==html)panel.innerHTML=html;
  totals.querySelectorAll('[data-income-issued733],[data-income-print737]').forEach(button=>button.remove());
@@ -17324,6 +17324,9 @@ queueMicrotask(linB9VoucherPanelV1509);
 document.querySelector('.app-version').textContent='V1509';
 document.querySelector('title').textContent='成交管理 V1509・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1509・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1510';
+document.querySelector('title').textContent='成交管理 V1510・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1510・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
