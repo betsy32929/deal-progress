@@ -10992,7 +10992,7 @@ document.addEventListener('click',async event=>{
  const button=event.target.closest('button');if(!button)return;
  try{
   if(button.hasAttribute('data-ip-print')){
-   event.preventDefault();event.stopImmediatePropagation();button.disabled=true;const v=invoiceValues773(),setup=invoiceSetup773(v.type),errors=invoicePrintValidation773(v);if(errors.length)throw Error(errors.join('；'));await flushAuto();await downloadExcelPrintV965(invoicePrintHTML773(v,setup),{pageSelector:'.page',contentSelector:'.ink',pageWidth:Number(setup.width),pageHeight:Number(setup.height),paperSize:256,sheetName:'發票套印',invoiceType:v.type},'發票套印-'+(v.serial||draft.name||''));toast('已下載 Excel 發票套印檔');return;
+   event.preventDefault();event.stopImmediatePropagation();button.disabled=true;const v=invoiceValues773(),setup=invoiceSetup773(v.type),errors=invoicePrintValidation773(v);if(errors.length)throw Error(errors.join('；'));await flushAuto();await downloadExcelPrintV965(invoicePrintHTML773(v,setup),{pageSelector:'.page',contentSelector:'.ink',pageWidth:Number(setup.width),pageHeight:Number(setup.height),paperSize:256,sheetName:'發票套印',invoiceType:v.type},invoiceExcelFilenameV1491(v));toast('已下載 Excel 發票套印檔');return;
   }
   if(button.hasAttribute('data-voucher-print')){
    event.preventDefault();event.stopImmediatePropagation();const v=voucherValues();if(!voucherValid(v))throw Error('金額與合計請填七位數內的非負整數');button.disabled=true;await flushAuto();await downloadExcelPrintV965(voucherExcelPrintHTMLV969(voucherEditing,v),{pageSelector:'.vp-page',contentSelector:'.vp-value,.vp-case-date850',pageWidth:210,pageHeight:297,paperSize:9,sheetName:'傳票套印'},(voucherTitles[voucherEditing]||'傳票')+'-'+(draft.name||''));toast('已下載 Excel 傳票套印檔');return;
@@ -16857,7 +16857,7 @@ invoiceRender773=function(){
   try{
    button.disabled=true;button.textContent='正在產生 Excel…';if(errorBox)errorBox.textContent='';
    const v=invoiceValues773(),setup=invoiceSetup773(v.type),errors=invoicePrintValidation773(v);if(errors.length)throw Error(errors.join('；'));
-   await downloadExcelPrintV965(invoicePrintHTML773(v,setup),{pageSelector:'.page',contentSelector:'.ink',pageWidth:Number(setup.width),pageHeight:Number(setup.height),paperSize:256,sheetName:'發票套印',invoiceType:v.type},'發票套印-'+(v.serial||draft.name||''));
+   await downloadExcelPrintV965(invoicePrintHTML773(v,setup),{pageSelector:'.page',contentSelector:'.ink',pageWidth:Number(setup.width),pageHeight:Number(setup.height),paperSize:256,sheetName:'發票套印',invoiceType:v.type},invoiceExcelFilenameV1491(v));
    flushAuto().catch(error=>console.error('發票套印內容背景儲存失敗',error));
    toast('已下載 Excel 發票套印檔');
   }catch(error){console.error(error);if(errorBox)errorBox.textContent='Excel套印檔產生失敗：'+(error.message||error);}
@@ -17081,6 +17081,14 @@ navSectionCompleteV187=function(section){
 document.querySelector('.app-version').textContent='V1490';
 document.querySelector('title').textContent='成交管理 V1490・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1490・彩虹版'},set(){}});
+/* V1491: invoice Excel filename includes address, side, recipient and invoice number. */
+function invoiceExcelFilenameV1491(v){
+ const side=invoiceEditing773?.side==='seller'?'賣方':'買方';
+ return [String(draft?.address||'').trim(),side,String(v?.buyer||'').trim(),String(v?.serial||'').trim(),'發票列印'].filter(Boolean).join(' ');
+}
+document.querySelector('.app-version').textContent='V1491';
+document.querySelector('title').textContent='成交管理 V1491・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1491・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
