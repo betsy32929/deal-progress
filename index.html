@@ -17299,6 +17299,31 @@ document.addEventListener('change',async event=>{
 document.querySelector('.app-version').textContent='V1508';
 document.querySelector('title').textContent='成交管理 V1508・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1508・彩虹版'},set(){}});
+/* V1509: B9 uses a durable three-row voucher panel instead of temporary buttons inside the totals sentence. */
+function linB9VoucherPanelV1509(){
+ if(!linB9TierCaseV1501())return;
+ const totals=$('ac-totals');if(!totals||!totals.isConnected)return;
+ let panel=$('lin-b9-vouchers-v1509');
+ if(!panel){panel=document.createElement('div');panel.id='lin-b9-vouchers-v1509';totals.after(panel);}
+ else if(panel.previousElementSibling!==totals)totals.after(panel);
+ const incomeRow=(key,label,amount)=>{const saved=draft._incomeIssued733?.[key],done=!!saved?.done&&Number(saved.amount)===amount;return '<div class="lin-b9-voucher-row-v1509"><b>'+label+'</b><strong>'+actualMoney(amount)+'</strong><button type="button" class="income-issued733" data-income-issued733="'+key+'" data-amount733="'+amount+'" aria-pressed="'+done+'">'+(done?'✓ ':'')+'已收傳票</button><button type="button" class="income-issued733" data-income-print737="'+key+'" data-voucher-open="income">列印</button></div>';};
+ const intro=extraExpenses1110().find(row=>Number(extraExpenseAmount1110(row.formula))===16650)||extraExpenses1110().find(row=>String(row.type||'').includes('介紹'));
+ const introId=intro?String(intro.id):'',introDone=!!intro?.voucherIssued;
+ const introRow='<div class="lin-b9-voucher-row-v1509"><b>介紹金</b><strong>'+actualMoney(16650)+'</strong>'+(intro?'<button type="button" class="extra-issued1111" data-extra-expense-issued1111="'+esc(introId)+'" aria-pressed="'+introDone+'">'+(introDone?'✓ ':'')+'已收傳票</button><button type="button" class="extra-voucher1110" data-extra-expense-voucher1110="'+esc(introId)+'" data-voucher-open="expenseBo">列印</button>':'<span class="lin-b9-voucher-missing-v1509">尚未建立介紹金支出項目</span>')+'</div>';
+ const html=incomeRow('company','公司佣收',158850)+incomeRow('fund','公基金',2000)+introRow;
+ if(panel.innerHTML!==html)panel.innerHTML=html;
+ totals.querySelectorAll('[data-income-issued733],[data-income-print737]').forEach(button=>button.remove());
+}
+{const style=document.createElement('style');style.textContent='#lin-b9-vouchers-v1509{display:grid;gap:8px;margin:8px 10px 16px;max-width:760px}.lin-b9-voucher-row-v1509{display:grid;grid-template-columns:110px 130px max-content max-content;align-items:center;gap:8px 10px;padding:9px 12px;border:1px solid #c9d9ed;border-radius:9px;background:#f6f9fe;color:#284e78}.lin-b9-voucher-row-v1509>strong{color:#1767d2;font-size:18px}.lin-b9-voucher-row-v1509 button{padding:5px 11px;font-size:14px;border:1px solid #abc3df;border-radius:8px;background:#fff;color:#315d87}.lin-b9-voucher-row-v1509 button[aria-pressed="true"]{background:#e1f3e8;border-color:#62ad85;color:#24724b}.lin-b9-voucher-missing-v1509{grid-column:3/-1;color:#b04b45;font-size:13px}@media(max-width:620px){.lin-b9-voucher-row-v1509{grid-template-columns:90px 1fr max-content}.lin-b9-voucher-row-v1509 button:last-child{grid-column:3}}';document.head.append(style);}
+const actualReferenceResultsBeforeV1509=actualReferenceResults;
+actualReferenceResults=function(result){const output=actualReferenceResultsBeforeV1509.apply(this,arguments);if(result?.specialLinB9V1501)queueMicrotask(linB9VoucherPanelV1509);return output;};
+let linB9PanelQueuedV1509=false;
+new MutationObserver(()=>{if(linB9PanelQueuedV1509||!linB9TierCaseV1501())return;linB9PanelQueuedV1509=true;queueMicrotask(()=>{linB9PanelQueuedV1509=false;linB9VoucherPanelV1509();});}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',event=>{if(event.target.closest?.('[data-income-issued733],[data-extra-expense-issued1111]'))setTimeout(linB9VoucherPanelV1509,0);});
+queueMicrotask(linB9VoucherPanelV1509);
+document.querySelector('.app-version').textContent='V1509';
+document.querySelector('title').textContent='成交管理 V1509・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1509・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
