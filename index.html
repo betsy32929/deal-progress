@@ -17195,6 +17195,20 @@ splitSheetDefaults=function(){
 document.querySelector('.app-version').textContent='V1501';
 document.querySelector('title').textContent='成交管理 V1501・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1501・彩虹版'},set(){}});
+/* V1502: print the B9 introduction expense voucher as four readable summary rows. */
+const voucherValuesBeforeV1502=voucherValues;
+voucherValues=function(kind=voucherEditing){
+ const value=voucherValuesBeforeV1502.apply(this,arguments);
+ if(kind!=='expenseBo'||!linB9TierCaseV1501()||!extraExpenseVoucherContext1110)return value;
+ const expense=extraExpenses1110().find(row=>String(row.id)===String(extraExpenseVoucherContext1110));if(!expense)return value;
+ const amount=extraExpenseAmount1110(expense.formula),formula=String(expense.formula||'').replace(/\s+/g,''),owner=String(expense.performanceOwner||'林志銘').trim(),payee=String(expense.payee||'').trim();
+ const summaries=[String(draft.name||''),String(draft.address||''),owner+'業績'+formula,payee?'領款人：'+payee:''];
+ value.rows=value.rows.map((item,index)=>({...item,subject:index===0?(expense.type||'介紹金獎勵'):'',summary:summaries[index]||'',amount:index===0&&amount!==''?String(amount):''}));
+ return value;
+};
+document.querySelector('.app-version').textContent='V1502';
+document.querySelector('title').textContent='成交管理 V1502・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1502・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
