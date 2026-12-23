@@ -17409,6 +17409,47 @@ mountPayoutSubnavV204();
 document.querySelector('.app-version').textContent='V1515';
 document.querySelector('title').textContent='成交管理 V1515・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1515・彩虹版'},set(){}});
+/* V1516: incoming partner claims require a separate company-deposit date. */
+function incomingStoreDepositV1516(c,side){
+ const key=side==='seller'?'賣方出款完成日期':'買方出款完成日期',raw=String(c?.[key]||'').trim();
+ let valid=false;if(raw){try{valid=!!parseDate(raw);}catch{}}
+ return {key,raw,valid};
+}
+const progressStepStateBeforeV1516=progressStepState;
+progressStepState=function(c,step){
+ const meta=storeFlowPayoutMetaV1340(c),side=step?.id==='sellerPaid'?'seller':step?.id==='buyerPaid'?'buyer':'';
+ if(side&&meta?.incoming&&meta.targetSide===side&&actualConfig(c).kind!=='rent'){
+  const deposit=incomingStoreDepositV1516(c,side);
+  return {done:deposit.valid,label:deposit.valid?'已入帳':'入帳公司日期必填'};
+ }
+ return progressStepStateBeforeV1516.apply(this,arguments);
+};
+const layoutStoreFlowSellerBeforeV1516=layoutStoreFlowSellerV1342;
+layoutStoreFlowSellerV1342=function(root){
+ const result=layoutStoreFlowSellerBeforeV1516.apply(this,arguments),meta=storeFlowPayoutMetaV1340(draft);
+ if(meta?.incoming&&meta.targetSide==='seller'&&actualConfig(draft).kind!=='rent'){
+  const row=(root||$('form'))?.querySelector('#pf-sellerPaid'),deposit=incomingStoreDepositV1516(draft,'seller');
+  if(!deposit.raw&&String(draft?.contract||'')==='AG1822570'){
+   const legacy=String(draft?._storeFlow1342?.seller?.requestDate||'').trim();
+   if(legacy){draft[deposit.key]=legacy;const input=row?.querySelector('[data-field="'+deposit.key+'"]');if(input)input.value=storeFlowDateTextV1345(legacy);dirty=true;scheduleAuto();}
+  }
+  if(row){row.classList.remove('store-flow-optional1340');const label=row.querySelector('.dp-label');if(label)label.textContent='3. 跟開發店請款入帳公司日期';const state=progressStepState(draft,progressSteps.find(step=>step.id==='sellerPaid')),badge=row.querySelector('[data-progress-badge]');if(badge){badge.textContent=state.done?'完成':'必填';badge.className='progress-badge '+(state.done?'done':'pending');}}
+ }
+ return result;
+};
+const syncStoreFlowPayoutBeforeV1516=syncStoreFlowPayoutV1340;
+syncStoreFlowPayoutV1340=function(root){
+ const result=syncStoreFlowPayoutBeforeV1516.apply(this,arguments),meta=storeFlowPayoutMetaV1340(draft);
+ if(meta?.incoming&&meta.targetSide==='buyer'&&actualConfig(draft).kind!=='rent'){
+  const row=(root||$('form'))?.querySelector('#pf-buyerPaid');if(row){row.classList.remove('store-flow-optional1340');const label=row.querySelector('.dp-label');if(label)label.textContent='3. 跟銷售店請款入帳公司日期';}
+ }
+ return result;
+};
+refreshProgressWorkflow();
+mountPayoutSubnavV204();
+document.querySelector('.app-version').textContent='V1516';
+document.querySelector('title').textContent='成交管理 V1516・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1516・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
