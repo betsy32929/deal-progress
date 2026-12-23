@@ -17763,6 +17763,19 @@ cancellationReasonsV1534=function(c=draft){
 document.querySelector('.app-version').textContent='V1539';
 document.querySelector('title').textContent='成交管理 V1539・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1539・彩虹版'},set(){}});
+/* V1540: place the cancellation toggle beside the section 15 heading. */
+const mountCancellationBeforeV1540=mountCancellationV1534;
+mountCancellationV1534=function(){
+ const section=$('stage-closing-v1213'),heading=section?.querySelector(':scope > h3');
+ heading?.querySelector('.cancellation-heading-toggle-v1540')?.remove();
+ const result=mountCancellationBeforeV1540.apply(this,arguments),label=$('cancellation-panel-v1534')?.querySelector('.cancellation-title-v1534 label');
+ if(heading&&label){label.classList.add('cancellation-heading-toggle-v1540');heading.append(label);}
+ return result;
+};
+{const style=document.createElement('style');style.id='cancellation-heading-style-v1540';style.textContent='#stage-closing-v1213>h3{display:flex;align-items:center;gap:12px}.cancellation-heading-toggle-v1540{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px;padding:5px 10px;border:1px solid #e59aaa;border-radius:8px;background:#fff7f9;color:#7b2638;font-size:14px;font-weight:800}.cancellation-heading-toggle-v1540 input{width:20px;height:20px;accent-color:#bb3450}.cancellation-title-v1534:empty{display:none}';document.head.append(style);}
+document.querySelector('.app-version').textContent='V1540';
+document.querySelector('title').textContent='成交管理 V1540・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1540・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
