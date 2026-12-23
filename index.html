@@ -17780,6 +17780,25 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1541';
 document.querySelector('title').textContent='成交管理 V1541・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1541・彩虹版'},set(){}});
+/* V1542: cancellation cases show their true state before and after archiving. */
+const homeStatusBeforeV1542=homeStatus1079;
+homeStatus1079=function(c){
+ const row=cancellationDataV1534(c);
+ if(row?.enabled)return c?.archived?'解約・封存':'解約';
+ return homeStatusBeforeV1542.apply(this,arguments);
+};
+const caseWorkflowBeforeV1542=caseWorkflow;
+caseWorkflow=function(c){
+ const result=caseWorkflowBeforeV1542.apply(this,arguments),row=cancellationDataV1534(c);
+ if(row?.enabled){result.main=c?.archived?'解約・封存':'解約';result.next=c?.archived?'已封存':'等待封存';}
+ return result;
+};
+const homeStatusToneBeforeV1542=homeStatusTone1085;
+homeStatusTone1085=function(text){return String(text||'').includes('解約')?'cancelled':homeStatusToneBeforeV1542.apply(this,arguments);};
+{const style=document.createElement('style');style.id='cancellation-home-status-v1542';style.textContent='#caseTable .home-status-cancelled1085,#caseTable .home-status-cancelled-v1542{color:#9a2943!important;background:#fff0f3!important;border-color:#db8195!important}';document.head.append(style);}
+document.querySelector('.app-version').textContent='V1542';
+document.querySelector('title').textContent='成交管理 V1542・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1542・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
