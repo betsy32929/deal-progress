@@ -17522,6 +17522,17 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1520';
 document.querySelector('title').textContent='成交管理 V1520・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1520・彩虹版'},set(){}});
+/* V1521: keep section 15 date summary after every navigation-label reset. */
+const setNavLabelBeforeV1521=setNavLabel1161;
+setNavLabel1161=function(link,number,title){
+ const result=setNavLabelBeforeV1521.apply(this,arguments);
+ if(link?.getAttribute('href')==='#stage-closing-v1213'||title==='結案/發票')paintClosingInvoiceNavV1519();
+ return result;
+};
+queueMicrotask(paintClosingInvoiceNavV1519);
+document.querySelector('.app-version').textContent='V1521';
+document.querySelector('title').textContent='成交管理 V1521・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1521・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
