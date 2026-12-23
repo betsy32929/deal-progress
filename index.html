@@ -17707,7 +17707,7 @@ navSectionCompleteV187=function(section){const row=cancellationDataV1534(draft);
 const navReasonsBeforeV1535=navReasons491;
 navReasons491=function(section){const row=cancellationDataV1534(draft);if(section?.id==='split-section755'&&row?.enabled){if(row.splitChoice==='none')return [];if(row.splitChoice!=='split')return ['解約案件：尚未選擇要拆帳或無拆帳'];}return navReasonsBeforeV1535.apply(this,arguments);};
 document.addEventListener('click',event=>{if(!event.target.closest('#split-amount-confirm738'))return;setTimeout(()=>{if(cancellationDataV1534(draft)?.enabled&&cancellationReasonsV1534(draft).length&&draft?.archived){draft.archived=false;delete draft._autoArchivedAfterSplit1085;dirty=true;scheduleAuto();syncCancellationArchiveV1534();}},0);});
-{const style=document.createElement('style');style.id='cancellation-split-style-v1535';style.textContent='#cancellation-split-v1535{display:flex;align-items:center;gap:14px;margin:10px 14px;padding:10px 14px;border:1px solid #a891dc;border-radius:9px;background:#f6f1ff;color:#513284}#cancellation-split-v1535 label{display:flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #b9a4df;border-radius:8px;background:#fff;font-weight:800}#cancellation-split-v1535 input{width:18px;height:18px;accent-color:#7248b5}#cancellation-split-v1535 span{font-size:13px;color:#765e9b}.cancellation-reason-field-v1535{grid-column:span 2}.cancellation-reason-field-v1535 input{border-color:#e25d72!important;background:#fff7f8!important}';document.head.append(style);}
+{const style=document.createElement('style');style.id='cancellation-split-style-v1535';style.textContent='#cancellation-split-v1535{display:flex;align-items:center;gap:14px;margin:10px 14px;padding:10px 14px;border:1px solid #a891dc;border-radius:9px;background:#f6f1ff;color:#513284}#cancellation-split-v1535 label{display:flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #b9a4df;border-radius:8px;background:#fff;font-weight:800}#cancellation-split-v1535 input{width:18px;height:18px;accent-color:#7248b5}#cancellation-split-v1535 span{font-size:13px;color:#765e9b}.cancellation-reason-field-v1535{grid-column:span 2}.cancellation-reason-field-v1535 input{border-color:#e25d72!important;background:#eaf4ff!important}';document.head.append(style);}
 document.querySelector('.app-version').textContent='V1535';
 document.querySelector('title').textContent='成交管理 V1535・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1535・彩虹版'},set(){}});
@@ -17749,6 +17749,10 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1537';
 document.querySelector('title').textContent='成交管理 V1537・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1537・彩虹版'},set(){}});
+/* V1538: show the required cancellation return reason on a light-blue field. */
+document.querySelector('.app-version').textContent='V1538';
+document.querySelector('title').textContent='成交管理 V1538・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1538・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
