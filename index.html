@@ -17548,7 +17548,7 @@ function commissionCompactFormulaV1522(person,result){
  return [commissionWordRunV1032(before,{bold:true,size:22}),commissionWordRunV1032('$'+fmt(payout),{bold:true,size:22,color:'0000FF'}),commissionWordRunV1032(' '+person.name+'領款',{bold:true,size:22})];
 }
 function commissionCompactCardV1522(person,values,result,dealDate,divider=true){
- const unit=930,grid=Array(12).fill('<w:gridCol w:w="'+unit+'"/>').join(''),outer='<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="'+(divider?'single':'nil')+'" w:sz="7" w:color="333333"/><w:right w:val="dashed" w:sz="7" w:color="666666"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
+ const unit=930,grid=Array(12).fill('<w:gridCol w:w="'+unit+'"/>').join(''),outer='<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="single" w:sz="7" w:color="333333"/><w:right w:val="dashed" w:sz="7" w:color="666666"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
  const caseLine='成交：'+dealDate+'　　物件：'+values.name+'　'+values.address,gross='賣方'+actualMoney(num(draft.sellerFee))+'＋買方'+actualMoney(num(draft.buyerFee))+'＝總佣 '+actualMoney(result.gross);
  const row=(content,height=0)=>'<w:tr><w:trPr><w:cantSplit/>'+(height?'<w:trHeight w:val="'+height+'" w:hRule="atLeast"/>':'')+'</w:trPr>'+content+'</w:tr>';
  const caseRow=row(commissionCompactCellV1522([commissionWordRunV1032(caseLine,{size:18})]));
@@ -17633,6 +17633,10 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1530';
 document.querySelector('title').textContent='成交管理 V1530・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1530・彩虹版'},set(){}});
+/* V1531: print a solid bottom line below every commission signature row. */
+document.querySelector('.app-version').textContent='V1531';
+document.querySelector('title').textContent='成交管理 V1531・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1531・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
