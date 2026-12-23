@@ -17472,6 +17472,32 @@ mountPayoutSubnavV204();
 document.querySelector('.app-version').textContent='V1517';
 document.querySelector('title').textContent='成交管理 V1517・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1517・彩虹版'},set(){}});
+/* V1518: calculate partner-claim section completion from saved data, not stale badges. */
+function incomingStoreSectionCompleteV1518(section){
+ if(section?.id!=='s11')return null;
+ const meta=storeFlowPayoutMetaV1340(draft);if(!meta?.incoming)return null;
+ const side=meta.targetSide,ids=side==='seller'?['sellerApprove','sellerMethod','sellerUpload','sellerPaid','sellerShot']:['buyerMethod','buyerUpload','buyerPaid','buyerShot'];
+ const otherBadges=[...section.querySelectorAll('.progress-badge')].filter(b=>!b.closest('#pf-closed')&&!ids.includes(b.dataset.progressBadge));
+ if(otherBadges.some(b=>!b.classList.contains('done')))return false;
+ return ids.every(id=>{
+  if(side==='seller'&&['sellerApprove','sellerUpload'].includes(id))return true;
+  const step=progressSteps.find(item=>item.id===id);return !step||progressStepState(draft,step).done;
+ });
+}
+const navSectionCompleteBeforeV1518=navSectionCompleteV187;
+navSectionCompleteV187=function(section){const result=incomingStoreSectionCompleteV1518(section);return result===null?navSectionCompleteBeforeV1518.apply(this,arguments):result;};
+const navReasonsBeforeV1518=navReasons491;
+navReasons491=function(section){
+ const result=incomingStoreSectionCompleteV1518(section);if(result===null)return navReasonsBeforeV1518.apply(this,arguments);if(result)return [];
+ const meta=storeFlowPayoutMetaV1340(draft),side=meta?.targetSide,store=side==='seller'?'開發店':'銷售店',reasons=[];
+ if(!String(draft?.[side==='seller'?'賣方出款方式':'買方出款方式']||'').trim())reasons.push('跟'+store+'請款方式：尚未選擇');
+ if(!incomingStoreDepositV1516(draft,side).valid)reasons.push('跟'+store+'請款入帳公司日期：必填');
+ return reasons.length?reasons:['尚有收付款項目未完成'];
+};
+scheduleNavStatusV187();
+document.querySelector('.app-version').textContent='V1518';
+document.querySelector('title').textContent='成交管理 V1518・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1518・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
