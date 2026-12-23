@@ -17593,6 +17593,19 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1524';
 document.querySelector('title').textContent='成交管理 V1524・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1524・彩虹版'},set(){}});
+/* V1525: open invoice image-folder settings directly from the case invoice heading. */
+const syncInvoiceLockBeforeV1525=syncInvoiceLock705;
+syncInvoiceLock705=function(){
+ const result=syncInvoiceLockBeforeV1525.apply(this,arguments),heading=$('ac-invoice-block405')?.querySelector('.ac-heading413');if(!heading)return result;
+ let button=$('invoice-image-settings-v1525');if(!button){button=document.createElement('button');button.type='button';button.id='invoice-image-settings-v1525';button.textContent='圖片資料夾設定';const lock=$('invoice-lock705');if(lock)lock.after(button);else heading.append(button);}
+ return result;
+};
+document.addEventListener('click',event=>{const button=event.target.closest('#invoice-image-settings-v1525');if(!button)return;event.preventDefault();event.stopImmediatePropagation();openInvoiceImages447();},true);
+{const style=document.createElement('style');style.id='invoice-image-settings-style-v1525';style.textContent='#invoice-image-settings-v1525{margin-left:8px;padding:6px 12px;border:1px solid #8da7c7;border-radius:9px;background:#fff;color:#244b78;font-weight:700;white-space:nowrap}#invoice-image-settings-v1525:hover{background:#edf5ff}';document.head.append(style);}
+syncInvoiceLock705();
+document.querySelector('.app-version').textContent='V1525';
+document.querySelector('title').textContent='成交管理 V1525・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1525・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
