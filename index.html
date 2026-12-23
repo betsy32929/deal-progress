@@ -17392,6 +17392,23 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1514';
 document.querySelector('title').textContent='成交管理 V1514・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1514・彩虹版'},set(){}});
+/* V1515: show partner-store settlement direction for both seller and buyer rows. */
+const payoutSubnavEntryBeforeV1515=payoutSubnavEntryV1478;
+payoutSubnavEntryV1478=function(id,label,target,side){
+ const meta=storeFlowPayoutMetaV1340(draft),result=meta?actualCalculate(draft):null,difference=Math.abs(Number(result?.settlement?.difference||0));
+ if(!target||!meta||meta.targetSide!==side||!(difference>0))return payoutSubnavEntryBeforeV1515.apply(this,arguments);
+ target.id=id;
+ const party=side==='seller'?'賣方':'買方',store=side==='seller'?'開發店':'銷售店',record=draft?._storeFlow1342?.[side]||{};
+ const raw=String(meta.incoming?draft?.[party+'出款完成日期']:(record.requestDate||draft?.[party+'出款完成日期'])||'').trim();
+ let date='';if(raw){try{date=homeDateV182(parseDate(raw));}catch{date=raw;}}
+ const direction=meta.incoming?'<span class="payout-flow-black-v1511">跟'+store+'</span><span class="payout-flow-red-v1511">請款</span>':'<span class="payout-flow-red-v1511">給</span><span class="payout-flow-black-v1511">'+store+'</span><span class="payout-flow-red-v1511">款</span>';
+ const status=meta.incoming?(date?'<span>'+esc(date)+'</span><span>入帳</span>':'尚未入帳'):(date?'<span>'+esc(date)+'</span><span>給款</span>':'尚未給款');
+ return '<a href="#'+id+'" data-payout-jump><span class="nav-item-label payout-flow-label-v1511">'+direction+'</span><span class="payout-nav-amount-v1478">'+esc(fmt(Math.round(difference)))+'</span><span class="payout-nav-status-v1478 '+(date?'posted':'pending')+'">'+status+'</span></a>';
+};
+mountPayoutSubnavV204();
+document.querySelector('.app-version').textContent='V1515';
+document.querySelector('title').textContent='成交管理 V1515・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1515・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
