@@ -17753,6 +17753,16 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1538';
 document.querySelector('title').textContent='成交管理 V1538・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1538・彩虹版'},set(){}});
+/* V1539: a pending seller-fee return is complete once its reason is recorded. */
+const cancellationReasonsBeforeV1539=cancellationReasonsV1534;
+cancellationReasonsV1534=function(c=draft){
+ const reasons=cancellationReasonsBeforeV1539.apply(this,arguments),row=cancellationDataV1534(c);
+ if(row?.enabled&&row.sellerFeeStatus==='pending'&&String(row.pendingReason||'').trim())return reasons.filter(reason=>reason!=='賣方服務費已出款但尚未回存');
+ return reasons;
+};
+document.querySelector('.app-version').textContent='V1539';
+document.querySelector('title').textContent='成交管理 V1539・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1539・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
