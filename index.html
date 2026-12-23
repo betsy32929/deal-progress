@@ -17711,6 +17711,40 @@ document.addEventListener('click',event=>{if(!event.target.closest('#split-amoun
 document.querySelector('.app-version').textContent='V1535';
 document.querySelector('title').textContent='成交管理 V1535・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1535・彩虹版'},set(){}});
+/* V1536: cancelled deals keep Tai-Ching performance; actual performance and invoices exist only when splitting. */
+function syncCancellationActualV1536(c=draft){
+ const row=cancellationDataV1534(c);if(!row?.enabled)return false;
+ if(row.splitChoice==='split'){
+  if(!row._heldActualV1536)return false;const held=row._heldActualV1536;c.actual=held.actual;c._actualPeople=structuredClone(held.people||[]);c._actualManaged=held.managed;c.actualSplitDetail=held.splitDetail||'';delete row._heldActualV1536;return true;
+ }
+ if(!row._heldActualV1536)row._heldActualV1536={actual:c.actual,people:structuredClone(c._actualPeople||[]),managed:c._actualManaged,splitDetail:c.actualSplitDetail||''};
+ const changed=num(c.actual)!==0||(c._actualPeople||[]).some(person=>num(person.amount)!==0)||String(c.actualSplitDetail||'')!=='解約物件，無拆帳，不計算個人實際業績';
+ c.actual=0;c._actualManaged=true;c._actualPeople=(taiRankEntries(c,'tai')||[]).map(([name])=>({name,amount:0}));c.actualSplitDetail='解約物件，無拆帳，不計算個人實際業績';return changed;
+}
+const cancellationReasonsBeforeV1536=cancellationReasonsV1534;
+cancellationReasonsV1534=function(c=draft){const reasons=cancellationReasonsBeforeV1536(c),row=cancellationDataV1534(c);if(row?.enabled&&row.splitChoice==='split'&&!c?._invoiceLocked705)reasons.push('要拆帳案件：發票尚未鎖定');return [...new Set(reasons)];};
+const mountCancellationBeforeV1536=mountCancellationV1534;
+mountCancellationV1534=function(){
+ const result=mountCancellationBeforeV1536.apply(this,arguments),row=cancellationDataV1534(draft);if(!row?.enabled)return result;
+ const changed=syncCancellationActualV1536(draft),invoice=$('ac-invoice-block405'),message=$('cancellation-panel-v1534')?.querySelector('.cancellation-no-invoice-v1534');
+ if(invoice)invoice.hidden=row.splitChoice!=='split';
+ if(message)message.textContent=row.splitChoice==='split'?'解約案件已選要拆帳：顯示拆佣明細並須處理發票；台慶業績照常保留。':row.splitChoice==='none'?'解約案件無拆帳：免開發票，個人實際業績為 0；台慶業績照常保留。':'請選擇要拆帳或無拆帳；台慶業績照常保留，個人實際業績暫為 0。';
+ if(changed){dirty=true;scheduleAuto();}return result;
+};
+pendingInvoice705=function(c){const row=cancellationDataV1534(c);if(row?.enabled)return row.splitChoice==='split'?pendingInvoiceBeforeV1534(c):false;return pendingInvoiceBeforeV1534(c);};
+const taiRankEntriesBeforeV1536=taiRankEntries;
+taiRankEntries=function(c,key){if(key==='actual'&&cancellationDataV1534(c)?.enabled&&cancellationDataV1534(c).splitChoice!=='split')return [];return taiRankEntriesBeforeV1536.apply(this,arguments);};
+const personalRecordsBeforeV1536=personalRecords;
+personalRecords=function(){
+ const rows=personalRecordsBeforeV1536.apply(this,arguments),index=new Map(rows.map((row,i)=>[String(row.c?.id)+'\n'+String(row.name||'').trim(),i]));
+ for(const c of state.cases){const cancel=cancellationDataV1534(c);if(!cancel?.enabled||cancel.splitChoice!=='none')continue;for(const [rawName,tai] of taiRankEntries(c,'tai')){const name=String(rawName||'').trim();if(!name)continue;const key=String(c.id)+'\n'+name,pos=index.get(key),record={name,c,actual:0,rawActual:0,tai:num(tai),actualConfirmed825:true,actualLocked829:true,cancellationNoSplitV1536:true};if(pos==null){index.set(key,rows.length);rows.push(record);}else rows[pos]={...rows[pos],...record};}}
+ return rows;
+};
+const personalDetailBeforeV1536=personalDetailHTML;
+personalDetailHTML=function(rows){const html=personalDetailBeforeV1536.apply(this,arguments),template=document.createElement('template');template.innerHTML=html;for(const tr of template.content.querySelectorAll('tbody tr')){const id=tr.querySelector('[data-open]')?.dataset.open,c=state.cases.find(item=>String(item.id)===String(id)),row=c&&cancellationDataV1534(c);if(!row?.enabled||row.splitChoice!=='none')continue;const last=tr.cells?.[tr.cells.length-1],input=last?.querySelector('input,textarea');if(input){input.value='解約物件，無拆帳，不計算個人實際業績';input.setAttribute('value',input.value);}else if(last)last.textContent='解約物件，無拆帳，不計算個人實際業績';}return template.innerHTML;};
+document.querySelector('.app-version').textContent='V1536';
+document.querySelector('title').textContent='成交管理 V1536・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1536・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
