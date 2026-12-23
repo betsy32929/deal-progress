@@ -17450,6 +17450,28 @@ mountPayoutSubnavV204();
 document.querySelector('.app-version').textContent='V1516';
 document.querySelector('title').textContent='成交管理 V1516・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1516・彩虹版'},set(){}});
+/* V1517: incoming developer-store claim method needs no request date. */
+const progressStepStateBeforeV1517=progressStepState;
+progressStepState=function(c,step){
+ const meta=storeFlowPayoutMetaV1340(c);
+ if(step?.id==='sellerMethod'&&meta?.incoming&&meta.targetSide==='seller'&&actualConfig(c).kind!=='rent'){
+  const method=String(c?.['賣方出款方式']||'').trim();return {done:!!method,label:method||'請選擇匯入公司或收現'};
+ }
+ return progressStepStateBeforeV1517.apply(this,arguments);
+};
+const layoutStoreFlowSellerBeforeV1517=layoutStoreFlowSellerV1342;
+layoutStoreFlowSellerV1342=function(root){
+ const result=layoutStoreFlowSellerBeforeV1517.apply(this,arguments),meta=storeFlowPayoutMetaV1340(draft);
+ if(meta?.incoming&&meta.targetSide==='seller'&&actualConfig(draft).kind!=='rent'){
+  const row=(root||$('form'))?.querySelector('#pf-sellerMethod'),date=row?.querySelector('[data-store-flow-request-date1342]');date?.closest('label')?.remove();
+ }
+ return result;
+};
+refreshProgressWorkflow();
+mountPayoutSubnavV204();
+document.querySelector('.app-version').textContent='V1517';
+document.querySelector('title').textContent='成交管理 V1517・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1517・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
