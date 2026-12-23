@@ -17534,9 +17534,9 @@ document.querySelector('.app-version').textContent='V1521';
 document.querySelector('title').textContent='成交管理 V1521・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1521・彩虹版'},set(){}});
 /* V1522: compact Word commission receipt matching the approved single-line layout. */
-function commissionCompactCellV1522(runs,{width=11328,span=12,align='left',bottom='nil'}={}){
+function commissionCompactCellV1522(runs,{width=11328,span=12,align='left',bottom='nil',vAlign='center'}={}){
  const border=bottom==='nil'?'<w:bottom w:val="nil"/>':'<w:bottom w:val="dashed" w:sz="5" w:space="0" w:color="999999"/>';
- return '<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+'<w:vAlign w:val="center"/><w:tcBorders>'+border+'</w:tcBorders><w:tcMar><w:top w:w="65" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="65" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar></w:tcPr>'+commissionWordParagraphV1032(runs,{align})+'</w:tc>';
+ return '<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+'<w:vAlign w:val="'+vAlign+'"/><w:tcBorders>'+border+'</w:tcBorders><w:tcMar><w:top w:w="65" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="65" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar></w:tcPr>'+commissionWordParagraphV1032(runs,{align})+'</w:tc>';
 }
 function commissionCompactFormulaV1522(person,result){
  const actual=result.people.find(item=>item.name===person.name),payout=Math.round(num(actual?.payout));
@@ -17551,10 +17551,10 @@ function commissionCompactCardV1522(person,values,result,dealDate){
  const unit=944,grid=Array(12).fill('<w:gridCol w:w="'+unit+'"/>').join(''),outer='<w:tblBorders><w:top w:val="single" w:sz="7" w:color="333333"/><w:left w:val="single" w:sz="7" w:color="333333"/><w:bottom w:val="single" w:sz="7" w:color="333333"/><w:right w:val="single" w:sz="7" w:color="333333"/><w:insideH w:val="nil"/><w:insideV w:val="single" w:sz="5" w:color="999999"/></w:tblBorders>';
  const caseLine='成交：'+dealDate+'　　物件：'+values.name+'　'+values.address,gross='賣方'+actualMoney(num(draft.sellerFee))+'＋買方'+actualMoney(num(draft.buyerFee))+'＝總佣 '+actualMoney(result.gross);
  const row=(content,height=0)=>'<w:tr><w:trPr><w:cantSplit/>'+(height?'<w:trHeight w:val="'+height+'" w:hRule="atLeast"/>':'')+'</w:trPr>'+content+'</w:tr>';
- const caseRow=row(commissionCompactCellV1522([commissionWordRunV1032(caseLine,{size:20})]));
+ const caseRow=row(commissionCompactCellV1522([commissionWordRunV1032(caseLine,{size:18})]));
  const grossRow=row(commissionCompactCellV1522([commissionWordRunV1032(gross,{size:20})]));
  const formulaRow=row(commissionCompactCellV1522(commissionCompactFormulaV1522(person,result),{bottom:'dashed'}),520);
- const signatureRow=row(commissionCompactCellV1522([commissionWordRunV1032('主管簽核：________________',{size:19})],{width:unit*4,span:4})+commissionCompactCellV1522([commissionWordRunV1032('領款簽名：________________',{size:19})],{width:unit*4,span:4})+commissionCompactCellV1522([commissionWordRunV1032('領款日期：____年____月____日',{size:19})],{width:unit*4,span:4}),520);
+ const signatureRow=row(commissionCompactCellV1522([commissionWordRunV1032('主管簽核：________________',{size:19})],{width:unit*4,span:4,vAlign:'bottom'})+commissionCompactCellV1522([commissionWordRunV1032('領款簽名：________________',{size:19})],{width:unit*4,span:4,vAlign:'bottom'})+commissionCompactCellV1522([commissionWordRunV1032('領款日期：____年____月____日',{size:19})],{width:unit*4,span:4,vAlign:'bottom'}),520);
  return '<w:tbl><w:tblPr><w:tblW w:w="11328" w:type="dxa"/><w:tblLayout w:type="fixed"/>'+outer+'</w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+caseRow+grossRow+formulaRow+signatureRow+'</w:tbl>';
 }
 commissionWordBytesV1032=function(values){
@@ -17589,6 +17589,10 @@ $('form').addEventListener('click',event=>{
 document.querySelector('.app-version').textContent='V1523';
 document.querySelector('title').textContent='成交管理 V1523・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1523・彩虹版'},set(){}});
+/* V1524: align the three signature cells to the bottom and keep the first Word row at 11 pt. */
+document.querySelector('.app-version').textContent='V1524';
+document.querySelector('title').textContent='成交管理 V1524・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1524・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
