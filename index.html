@@ -17534,7 +17534,7 @@ document.querySelector('.app-version').textContent='V1521';
 document.querySelector('title').textContent='成交管理 V1521・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1521・彩虹版'},set(){}});
 /* V1522: compact Word commission receipt matching the approved single-line layout. */
-function commissionCompactCellV1522(runs,{width=11328,span=12,align='left',bottom='nil',vAlign='center'}={}){
+function commissionCompactCellV1522(runs,{width=11160,span=12,align='left',bottom='nil',vAlign='center'}={}){
  const border=bottom==='nil'?'<w:bottom w:val="nil"/>':'<w:bottom w:val="dashed" w:sz="5" w:space="0" w:color="999999"/>';
  return '<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+'<w:vAlign w:val="'+vAlign+'"/><w:tcBorders>'+border+'</w:tcBorders><w:tcMar><w:top w:w="65" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="65" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar></w:tcPr>'+commissionWordParagraphV1032(runs,{align})+'</w:tc>';
 }
@@ -17548,19 +17548,19 @@ function commissionCompactFormulaV1522(person,result){
  return [commissionWordRunV1032(before,{bold:true,size:22}),commissionWordRunV1032('$'+fmt(payout),{bold:true,size:22,color:'0000FF'}),commissionWordRunV1032(' '+person.name+'領款',{bold:true,size:22})];
 }
 function commissionCompactCardV1522(person,values,result,dealDate){
- const unit=944,grid=Array(12).fill('<w:gridCol w:w="'+unit+'"/>').join(''),outer='<w:tblBorders><w:top w:val="single" w:sz="7" w:color="333333"/><w:left w:val="single" w:sz="7" w:color="333333"/><w:bottom w:val="single" w:sz="7" w:color="333333"/><w:right w:val="single" w:sz="7" w:color="333333"/><w:insideH w:val="nil"/><w:insideV w:val="single" w:sz="5" w:color="999999"/></w:tblBorders>';
+ const unit=930,grid=Array(12).fill('<w:gridCol w:w="'+unit+'"/>').join(''),outer='<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="single" w:sz="7" w:color="333333"/><w:right w:val="dashed" w:sz="7" w:color="666666"/><w:insideH w:val="nil"/><w:insideV w:val="single" w:sz="5" w:color="999999"/></w:tblBorders>';
  const caseLine='成交：'+dealDate+'　　物件：'+values.name+'　'+values.address,gross='賣方'+actualMoney(num(draft.sellerFee))+'＋買方'+actualMoney(num(draft.buyerFee))+'＝總佣 '+actualMoney(result.gross);
  const row=(content,height=0)=>'<w:tr><w:trPr><w:cantSplit/>'+(height?'<w:trHeight w:val="'+height+'" w:hRule="atLeast"/>':'')+'</w:trPr>'+content+'</w:tr>';
  const caseRow=row(commissionCompactCellV1522([commissionWordRunV1032(caseLine,{size:18})]));
  const grossRow=row(commissionCompactCellV1522([commissionWordRunV1032(gross,{size:20})]));
  const formulaRow=row(commissionCompactCellV1522(commissionCompactFormulaV1522(person,result),{bottom:'dashed'}),520);
  const signatureRow=row(commissionCompactCellV1522([commissionWordRunV1032('主管簽核：________________',{size:19})],{width:unit*4,span:4,vAlign:'bottom'})+commissionCompactCellV1522([commissionWordRunV1032('領款簽名：________________',{size:19})],{width:unit*4,span:4,vAlign:'bottom'})+commissionCompactCellV1522([commissionWordRunV1032('領款日期：____年____月____日',{size:19})],{width:unit*4,span:4,vAlign:'bottom'}),520);
- return '<w:tbl><w:tblPr><w:tblW w:w="11328" w:type="dxa"/><w:tblLayout w:type="fixed"/>'+outer+'</w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+caseRow+grossRow+formulaRow+signatureRow+'</w:tbl>';
+ return '<w:tbl><w:tblPr><w:tblW w:w="11160" w:type="dxa"/><w:tblLayout w:type="fixed"/>'+outer+'</w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+caseRow+grossRow+formulaRow+signatureRow+'</w:tbl>';
 }
 commissionWordBytesV1032=function(values){
  const selected=values.people.filter(person=>person.selected);if(!selected.length)throw Error('請勾選至少一位列印人員');const result=actualCalculate(draft),match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(values.dealDate||''),dealDate=match?(Number(match[1])-1911)+'年'+Number(match[2])+'月'+Number(match[3])+'日':values.dealDate||'',parts=[];
  selected.forEach((person,index)=>{if(index&&index%4===0)parts.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');else if(index)parts.push('<w:p><w:pPr><w:spacing w:before="80" w:after="80"/></w:pPr></w:p>');parts.push(commissionCompactCardV1522(person,values,result,dealDate));});
- const documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+parts.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="288" w:right="288" w:bottom="288" w:left="288" w:header="0" w:footer="0" w:gutter="0"/><w:cols w:space="0"/><w:docGrid w:linePitch="220"/></w:sectPr></w:body></w:document>';
+ const documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+parts.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="288" w:right="624" w:bottom="288" w:left="113" w:header="0" w:footer="0" w:gutter="0"/><w:cols w:space="0"/><w:docGrid w:linePitch="220"/></w:sectPr></w:body></w:document>';
  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="0"/></w:pPr><w:rPr><w:rFonts w:ascii="DFKai-SB" w:hAnsi="DFKai-SB" w:eastAsia="DFKai-SB" w:cs="DFKai-SB"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style></w:styles>';
  return excelZipV965({'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>','_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':documentXml,'word/styles.xml':styles,'word/_rels/document.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'});
 };
@@ -17606,6 +17606,10 @@ syncInvoiceLock705();
 document.querySelector('.app-version').textContent='V1525';
 document.querySelector('title').textContent='成交管理 V1525・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1525・彩虹版'},set(){}});
+/* V1526: match the verified commission PDF crop margins and right dashed cut line. */
+document.querySelector('.app-version').textContent='V1526';
+document.querySelector('title').textContent='成交管理 V1526・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1526・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
