@@ -17498,6 +17498,26 @@ scheduleNavStatusV187();
 document.querySelector('.app-version').textContent='V1518';
 document.querySelector('title').textContent='成交管理 V1518・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1518・彩虹版'},set(){}});
+/* V1519: show compact closing and latest-invoice dates in section 15 navigation. */
+function navMonthDayV1519(value){
+ if(!value)return '';try{const iso=parseDate(String(value));return String(Number(iso.slice(5,7)))+'/'+String(Number(iso.slice(8,10)));}catch{return '';}
+}
+function latestInvoiceDateV1519(c){
+ const dates=[];for(const side of ['seller','buyer'])for(const row of invoiceRows(c,side)){if(['作廢','免開'].includes(row?.status))continue;try{if(row?.date)dates.push(parseDate(String(row.date)));}catch{}}
+ return dates.sort().at(-1)||'';
+}
+function paintClosingInvoiceNavV1519(){
+ const link=document.querySelector('#nav>a[href="#stage-closing-v1213"]'),label=link?.querySelector('.nav-item-label');if(!label)return;
+ const closing=draft?._closingCommV307?.seller?.date||draft?.['結案日期']||draft?._closingCommV307?.buyer?.date||'',invoice=latestInvoiceDateV1519(draft),closingText=navMonthDayV1519(closing),invoiceText=navMonthDayV1519(invoice);
+ label.innerHTML='15　'+(closingText?'<small class="nav-date-v1519">'+esc(closingText)+'</small>':'')+'結案／'+(invoiceText?'<small class="nav-date-v1519">'+esc(invoiceText)+'</small>':'')+'發票';
+}
+const refreshNavStatusBeforeV1519=refreshNavStatusV187;
+refreshNavStatusV187=function(){const result=refreshNavStatusBeforeV1519.apply(this,arguments);paintClosingInvoiceNavV1519();return result;};
+{const style=document.createElement('style');style.id='closing-invoice-nav-v1519';style.textContent='#nav>a[href="#stage-closing-v1213"] .nav-item-label{white-space:nowrap!important;font-size:12px}#nav .nav-date-v1519{color:#0000ff;font-size:9px;font-weight:800;margin-right:2px}';document.head.append(style);}
+paintClosingInvoiceNavV1519();
+document.querySelector('.app-version').textContent='V1519';
+document.querySelector('title').textContent='成交管理 V1519・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1519・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
