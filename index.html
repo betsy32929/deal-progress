@@ -17868,6 +17868,18 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1551';
 document.querySelector('title').textContent='成交管理 V1551・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1551・彩虹版'},set(){}});
+const autoArchiveBeforeV1552=autoArchiveAfterSplit1085;
+autoArchiveAfterSplit1085=function(c){
+ if(!noCommissionV1544(c))return autoArchiveBeforeV1552.apply(this,arguments);
+ if(!c._noCommissionArchiveV1552){c.archived=true;c._noCommissionArchiveV1552=true;}
+ return c;
+};
+const homeStatusBeforeV1552=homeStatus1079,workflowBeforeV1552=caseWorkflow;
+homeStatus1079=function(c){return noCommissionV1544(c)&&c.archived&&c._noCommissionArchiveV1552?'無拆帳完成-自動封存':homeStatusBeforeV1552.apply(this,arguments);};
+caseWorkflow=function(c){const result=workflowBeforeV1552.apply(this,arguments);if(noCommissionV1544(c)&&c.archived&&c._noCommissionArchiveV1552)result.main='無拆帳完成-自動封存';return result;};
+document.querySelector('.app-version').textContent='V1552';
+document.querySelector('title').textContent='成交管理 V1552・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1552・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
