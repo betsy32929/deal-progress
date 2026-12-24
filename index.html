@@ -16342,8 +16342,11 @@ async function invoiceOpenAuthorizedV1412(path){
  try{
   if(tab){tab.document.title='讀取發票圖片';tab.document.body.textContent='正在讀取發票圖片…';}
   const handle=await invoiceDirectoryReadV1412();
-  if(!handle){tab?.close();openInvoiceImages447();$('invoice-image-auth-status-v1412').textContent='請先按「授權 A發票資料夾」。';return;}
-  if(!await invoiceDirectoryPermissionV1412(handle,true))throw Error('尚未允許開啟發票資料夾');
+  if(!handle||!await invoiceDirectoryPermissionV1412(handle)){
+   tab?.close();openInvoiceImages447();
+   $('invoice-image-auth-status-v1412').textContent='請按「授權 A發票資料夾」，選原本的發票資料夾，完成後再點發票連結。';
+   return;
+  }
   let file;
   try{file=await invoiceDirectoryFileV1412(handle,path);}catch(error){if(error.name==='NotFoundError')throw Error('已授權的資料夾內找不到這張圖片。請確認資料夾選對，或更新圖片索引。');throw error;}
   const url=URL.createObjectURL(file);
@@ -17844,6 +17847,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1547';
 document.querySelector('title').textContent='成交管理 V1547・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1547・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1548';
+document.querySelector('title').textContent='成交管理 V1548・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1548・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
