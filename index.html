@@ -17880,6 +17880,17 @@ caseWorkflow=function(c){const result=workflowBeforeV1552.apply(this,arguments);
 document.querySelector('.app-version').textContent='V1552';
 document.querySelector('title').textContent='成交管理 V1552・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1552・彩虹版'},set(){}});
+const caseListsBeforeV1553=caseLinkedListsHTMLV1362;
+caseLinkedListsHTMLV1362=function(){
+ const html=caseListsBeforeV1553.apply(this,arguments);
+ if(!noCommissionV1544(draft)||!html.includes('本案尚無個人表現資料'))return html;
+ const names=[...new Set([...taiNames(draft.dev||''),...taiNames(draft.sale||'')])].filter(Boolean);
+ const rows=names.map(name=>({name,c:draft,actual:0,rawActual:0,actualLocked829:true}));
+ return rows.length?html.replace('<div class="empty">本案尚無個人表現資料</div>',()=>personalDetailHTML(rows)):html;
+};
+document.querySelector('.app-version').textContent='V1553';
+document.querySelector('title').textContent='成交管理 V1553・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1553・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
