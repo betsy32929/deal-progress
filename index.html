@@ -17891,6 +17891,17 @@ caseLinkedListsHTMLV1362=function(){
 document.querySelector('.app-version').textContent='V1553';
 document.querySelector('title').textContent='成交管理 V1553・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1553・彩虹版'},set(){}});
+const caseListsBeforeV1554=caseLinkedListsHTMLV1362;
+caseLinkedListsHTMLV1362=function(){
+ const html=caseListsBeforeV1554.apply(this,arguments);if(!noCommissionV1544(draft))return html;
+ const template=document.createElement('template');template.innerHTML=html;
+ const cell=template.content.querySelector('.split-ledger-native-v1368 tbody td:nth-child(14) .split-ledger-cell');
+ if(cell){cell.textContent='王妤宸588000純報業績無拆佣';cell.title=cell.textContent;}
+ return template.innerHTML;
+};
+document.querySelector('.app-version').textContent='V1554';
+document.querySelector('title').textContent='成交管理 V1554・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1554・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
