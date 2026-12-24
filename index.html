@@ -17799,6 +17799,11 @@ homeStatusTone1085=function(text){return String(text||'').includes('解約')?'ca
 document.querySelector('.app-version').textContent='V1542';
 document.querySelector('title').textContent='成交管理 V1542・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1542・彩虹版'},set(){}});
+/* V1543: keep the heading toggle visible without the empty details panel. */
+{const style=document.createElement('style');style.textContent='#cancellation-panel-v1534:not(:has(.cancellation-grid-v1534)){display:none!important}';document.head.append(style);}
+document.querySelector('.app-version').textContent='V1543';
+document.querySelector('title').textContent='成交管理 V1543・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1543・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
