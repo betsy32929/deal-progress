@@ -17804,6 +17804,25 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1543';
 document.querySelector('title').textContent='成交管理 V1543・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1543・彩虹版'},set(){}});
+function noCommissionV1544(c){return c?.name?.trim()==='崇德十九街4樓平車'&&c?.address?.trim()==='台南市東區崇德十九街29號2樓之1'&&c?.dealDate==='2026-08-11';}
+const mountSplitBeforeV1544=mountCancellationSplitV1535;
+mountCancellationSplitV1535=function(){
+ const result=mountSplitBeforeV1544.apply(this,arguments),section=$('split-section755');if(!section)return result;
+ const skip=noCommissionV1544(draft);section.classList.toggle('no-commission-v1544',skip);
+ let note=$('no-commission-note-v1544');
+ if(skip&&!note){note=document.createElement('p');note.id='no-commission-note-v1544';note.textContent='本案不拆佣，免填拆帳日期，不產生拆佣明細。';section.firstElementChild?.after(note);}
+ if(!skip)note?.remove();
+ return result;
+};
+{const style=document.createElement('style');style.textContent='#split-section755.no-commission-v1544>:not(h3):not(#no-commission-note-v1544),#split-section755.no-commission-v1544 h3 button{display:none!important}#no-commission-note-v1544{padding:12px 18px}';document.head.append(style);}
+const noCommissionNavBeforeV1544=navSectionCompleteV187,noCommissionReasonsBeforeV1544=navReasons491,noCommissionPendingBeforeV1544=pendingSplit705,noCommissionPrintBeforeV1544=openCommissionSlips;
+navSectionCompleteV187=function(section){return section?.id==='split-section755'&&noCommissionV1544(draft)||noCommissionNavBeforeV1544.apply(this,arguments);};
+navReasons491=function(section){return section?.id==='split-section755'&&noCommissionV1544(draft)?[]:noCommissionReasonsBeforeV1544.apply(this,arguments);};
+pendingSplit705=function(c){return !noCommissionV1544(c)&&noCommissionPendingBeforeV1544.apply(this,arguments);};
+openCommissionSlips=function(){if(noCommissionV1544(draft)){toast('本案不拆佣');return;}return noCommissionPrintBeforeV1544.apply(this,arguments);};
+document.querySelector('.app-version').textContent='V1544';
+document.querySelector('title').textContent='成交管理 V1544・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1544・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
