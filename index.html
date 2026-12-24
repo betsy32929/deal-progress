@@ -15020,7 +15020,7 @@ splitHomeV289=function(){
  let box=$('expected-split-list');
  if(!box){box=document.createElement('div');box.id='expected-split-list';$('reminders')?.after(box);}
  if(!box)return;
- const rows=state.cases.filter(c=>!c.archived&&lastClosingDateV338(c)&&!c._companySplitV289?.done&&!c._companySplitV289?.date)
+ const rows=state.cases.filter(c=>!c.archived&&!noCommissionV1544(c)&&lastClosingDateV338(c)&&!c._companySplitV289?.done&&!c._companySplitV289?.date)
   .map(c=>({c,date:expectedSplitV289(lastClosingDateV338(c))})).filter(r=>r.date).sort((a,b)=>a.date.localeCompare(b.date));
  box.hidden=archivedView||!rows.length;
  const dates=[...new Set(rows.map(r=>r.date))];
@@ -17862,6 +17862,9 @@ for(const type of ['input','change'])document.addEventListener(type,event=>{if(e
 document.querySelector('.app-version').textContent='V1549';
 document.querySelector('title').textContent='成交管理 V1549・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1549・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1550';
+document.querySelector('title').textContent='成交管理 V1550・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1550・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
