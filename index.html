@@ -17931,6 +17931,30 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1557';
 document.querySelector('title').textContent='成交管理 V1557・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1557・彩虹版'},set(){}});
+const contractRowsBefore1558=contractRowsHTML;
+contractRowsHTML=function(){
+ const html=contractRowsBefore1558.apply(this,arguments);if(actualConfig(draft).kind!=='rent')return html;
+ return html+'<div class="contract-ek-standalone contract-single-box"><input id="rent-ee1558" aria-label="租件契約編號 EE" placeholder="EE" value="'+esc(draft._rentEE1558||'EE')+'"></div>';
+};
+$('form').addEventListener('input',event=>{
+ const input=event.target;if(input.id!=='rent-ee1558')return;
+ const digits=input.value.trim().replace(/^ee/i,'');const value='EE'+digits;
+ if(input.value!==value)input.value=value;
+ draft._rentEE1558=digits?value:'';dirty=true;scheduleAuto();
+},true);
+const rentValuesBefore1558=rentCoverValues435;
+rentCoverValues435=function(){
+ const pages=rentValuesBefore1558.apply(this,arguments),code=String(draft._rentEE1558||'').trim();
+ if(!/^EE.+/i.test(code)||actualConfig(draft).kind!=='rent')return pages;
+ const keys=['contract0_0','contract1_0','contract2_0','contract0_5','contract1_5','contract2_5'];
+ if(pages.some(page=>keys.some(k=>String(page[k]||'').trim().toUpperCase()===code.toUpperCase())))return pages;
+ for(const page of pages)for(const key of keys)if(!String(page[key]||'').trim()){page[key]=code;return pages;}
+ pages.push({...pages[0],...Object.fromEntries(Object.keys(pages[0]).filter(k=>/^(neg|contract)\d+_/.test(k)).map(k=>[k,''])),contract0_0:code});
+ return pages;
+};
+document.querySelector('.app-version').textContent='V1558';
+document.querySelector('title').textContent='成交管理 V1558・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1558・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
