@@ -13716,7 +13716,13 @@ invoicePrintHTML773=function(){
 };
 const buyerMethodStateBeforeV1205=progressStepState;
 progressStepState=function(c,step){
- const state=buyerMethodStateBeforeV1205.apply(this,arguments);if(step?.id!=='buyerMethod'||!c?._buyerMethodDateRequiredV1205)return state;
+ const state=buyerMethodStateBeforeV1205.apply(this,arguments);if(step?.id!=='buyerMethod')return state;
+ if(actualConfig(c).kind==='rent'){
+  const method=String(c['買方出款方式']||'').trim();
+  if(['收現','匯入公司','配件'].includes(method))return {done:true,label:method};
+  return state;
+ }
+ if(!c?._buyerMethodDateRequiredV1205)return state;
  const method=String(c[step.method]||'').trim(),date=String(c['買方收款方式日期']||'').trim();return {done:!!method&&!!date,label:!method?'待選擇':date?method:'日期未填'};
 };
 const buyerMethodRowBeforeV1205=progressRowHTML;
@@ -17963,6 +17969,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1559';
 document.querySelector('title').textContent='成交管理 V1559・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1559・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1560';
+document.querySelector('title').textContent='成交管理 V1560・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1560・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
