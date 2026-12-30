@@ -6553,7 +6553,7 @@ function rentCoverDefaults435(){
  const sellers=c._sellerRows||[],buyers=c._buyerRows||[],auth=(rows,side)=>{const agents=rows.filter(r=>r.agent&&!['無','本人'].includes(r.agent));return {none:!agents.length,attached:agents.length>0&&agents.every(r=>mark(side+'row:'+r.id+':authorization')==='V'),missing:agents.some(r=>mark(side+'row:'+r.id+':authorization')!=='V')};},sa=auth(sellers,'seller'),ba=auth(buyers,'buyer');
  const docs=['◎不動產租賃契約書 □正本 □影本 □無｜◎身分證 '+box(mark('賣方簽約人身分證掃描')==='V')+'房東 '+box(mark('買方簽約人身分證掃描')==='V')+'租客','◎簽約人 □所有權人房東 □承租方租客 □見證人仲介','◎土地權狀 '+(c['土地權狀留存']||[]).filter(r=>r.number).length+' 張＋建物權狀 '+(c['建物權狀留存']||[]).filter(r=>r.number).length+' 張','□（主約）委託租賃契約書　'+box(mark('物件本準備')==='V')+'（物件本）不動產產權說明書','□實價登錄申報表','＊出租方授權書 '+box(sa.none)+'不需要。'+box(sa.attached)+'附件內。'+box(sa.missing)+'需要沒給。','＊承租方授權書 '+box(ba.none)+'不需要。'+box(ba.missing)+'有代理無授權書。'+box(ba.attached)+'附件內。'].join('\n');
  const neg=Object.keys(c).map(k=>/^議價編號(\d+)$/.exec(k)?.[1]).filter(i=>i&&String(c['議價編號'+i]||'').trim()).sort((a,b)=>+a-+b);
- const contracts=[...new Set([c.contract,...(c._mainContractExtras||[]).map(r=>r.number),...ensureContractRows(c).flatMap(r=>[r.ed,r.ek])].filter(Boolean))];
+ const contracts=[...new Set([c.contract,...(c._mainContractExtras||[]).map(r=>r.number),...ensureContractRows(c).flatMap(r=>[r.ed,r.ek])].filter(value=>value&&!rentNegotiationCode1559(value)))];
  let receipt=c.ownerReceiptNote||c['屋主簽收欄位']||'';
  if(!receipt&&neg.length){const i=[...neg].sort((a,b)=>Math.abs(num(c['議價金額'+a])-num(c.price))-Math.abs(num(c['議價金額'+b])-num(c.price)))[0];receipt=c['議價編號'+i]+'收斡'+wan(c['議價金額'+i])+'。'+(c.negBusinessReply==='無'?'跟業務確認無屋主簽收。':c['屋主簽收日期']==='無'?'無屋主簽收。':c['屋主簽收日期']?'屋主簽收日期：'+date(c['屋主簽收日期']):'屋主簽收待確認。');}
  const pages=[];for(let page=0;page<Math.max(1,Math.ceil(neg.length/2),Math.ceil(contracts.length/6));page++){
@@ -6562,7 +6562,12 @@ function rentCoverDefaults435(){
  for(let row=0;row<3;row++)for(let side=0;side<2;side++)v['contract'+row+'_'+(side*5)]=contracts[page*6+side*3+row]||'';pages.push(v);
  }return pages;
 }
-function rentCoverValues435(){return rentCoverDefaults435().map((v,i)=>({...v,...draft._rentCover435?.pages?.[i]}));}
+function rentNegotiationCode1559(value){return /^E[ST]\d+$/i.test(String(value||'').trim());}
+function rentCoverValues435(){return rentCoverDefaults435().map((v,i)=>{
+ const page={...v,...draft._rentCover435?.pages?.[i]};
+ for(const key of Object.keys(page))if(/^contract[012]_[05]$/.test(key)&&rentNegotiationCode1559(page[key]))page[key]=v[key]||'';
+ return page;
+});}
 function rentCoverRender435(){const dialog=$('rent-cover-dialog435');dialog.innerHTML='<div class="cp-heading"><h3>成交封面－租</h3><button type="button" data-rent-cover-close>×</button></div><div class="cp-body">'+rentCoverValues435().map((v,i)=>'<h4>第 '+(i+1)+' 頁</h4><div class="sale-cover-fields">'+rentCoverCells435.filter(f=>!f.fixed).map(f=>'<label>'+esc(f.label)+'<textarea rows="'+(f.key==='documents'?7:['receipt','bottom'].includes(f.key)?2:1)+'" data-rent-cover-page="'+i+'" data-rent-cover-key="'+f.key+'">'+esc(v[f.key]||'')+'</textarea></label>').join('')+'</div>').join('')+'</div><div class="cp-footer"><button type="button" data-rent-cover-reset>重新帶入本件</button><small id="rent-cover-audit435">'+esc(draft._rentCover435?.audit||'')+'</small><button type="button" data-rent-cover-close>完成</button><button type="button" data-rent-cover-print>列印</button></div>';}
 function openRentCover435(){let d=$('rent-cover-dialog435');if(!d){d=document.createElement('dialog');d.id='rent-cover-dialog435';document.body.append(d);}rentCoverRender435();d.showModal();}
 function rentCoverPrintHTML435(pages=rentCoverValues435()){
@@ -17955,6 +17960,9 @@ rentCoverValues435=function(){
 document.querySelector('.app-version').textContent='V1558';
 document.querySelector('title').textContent='成交管理 V1558・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1558・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1559';
+document.querySelector('title').textContent='成交管理 V1559・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1559・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
