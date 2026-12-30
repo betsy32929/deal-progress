@@ -17914,6 +17914,20 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1555';
 document.querySelector('title').textContent='成交管理 V1555・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1555・彩虹版'},set(){}});
+{const style=document.createElement('style');style.textContent='#form .rent-es422 .es-columns434 .neg-blue-copy{display:inline-block!important;flex:none}';document.head.append(style);}
+window.addEventListener('click',async e=>{
+ const b=e.target.closest('.rent-es422 [data-copy-yellow],.rent-es422 [data-copy-blue]');if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const blue=b.hasAttribute('data-copy-blue'),i=b.dataset.copyBlue??b.dataset.copyYellow;
+ const code=String($('f-議價編號'+i)?.value??draft['議價編號'+i]??'').trim();
+ if(!code){toast('請先填寫此列議價書編號');return;}
+ const message='提醒:請協助跟'+(blue?'租客':'屋主')+'收回議價書編號'+code+(blue?'藍聯單（承租方）':'黃聯單（出租方）')+'繳回公司歸檔。';
+ try{await navigator.clipboard.writeText(message);toast('已複製'+(blue?'藍聯':'黃聯')+'提醒');}
+ catch{window.prompt('請按 Ctrl+C 複製提醒',message);}
+},true);
+document.querySelector('.app-version').textContent='V1556';
+document.querySelector('title').textContent='成交管理 V1556・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1556・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
