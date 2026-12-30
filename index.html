@@ -17009,7 +17009,7 @@ groupHTML=function(group,i){
  const originalIds=new Set(['紅卡','粉卡','CH3','CH4']);
  const remaining=group.fields.filter(field=>!originalIds.has(field.id));
  const facebookButton='<button type="button" class="facebook-copy-v1446" data-facebook-post-v1446 onclick="openFacebookDialogV1461();return false">臉書</button>';
- const content='<div class="fields">'+scanActionV1487('cards')+scanActionV1487('channels')+remaining.map(fieldHTML).join('')+scanActionV1487('post')+scanActionV1487('facebook')+'</div>';
+ const content='<div class="fields">'+scanActionV1487('cards')+scanActionV1487('channels')+remaining.map(fieldHTML).join('')+(actualConfig(draft).kind==='rent'?'':scanActionV1487('post')+scanActionV1487('facebook'))+'</div>';
  return `<section id="s${i}" style="${styleFor(i)}"><h3 class="section-title-actions-v1446">${String(i+1).padStart(2,'0')}　${esc(group.title)}${facebookButton}</h3>${content}</section>`;
 };
 document.addEventListener('change',event=>{
@@ -17029,7 +17029,7 @@ document.querySelector('title').textContent='成交管理 V1487・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1487・彩虹版'},set(){}});
 /* V1488: replace the closing/split home tab with a glowing Facebook work filter. */
 function facebookPendingV1488(c){
- return !c?.archived&&String(c?.dealDate||'')>=scanLayoutStartV1487&&(!c['製作成交文＆成交圖']||!c['發布臉書曝光']);
+ return !c?.archived&&String(c?.dealDate||'')>=scanLayoutStartV1487&&actualConfig(c).kind!=='rent'&&(!c['製作成交文＆成交圖']||!c['發布臉書曝光']);
 }
 const matchesHomeProgressBeforeV1488=matchesHomeProgressTab;
 matchesHomeProgressTab=function(c){
@@ -17928,6 +17928,9 @@ window.addEventListener('click',async e=>{
 document.querySelector('.app-version').textContent='V1556';
 document.querySelector('title').textContent='成交管理 V1556・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1556・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1557';
+document.querySelector('title').textContent='成交管理 V1557・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1557・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
