@@ -8382,6 +8382,7 @@ function canPrintInvoice773(c,side,r){return !!r&&!externalInvoice745(r)&&!r.ext
 function addressParts773(value){
  let text=String(value||'').trim().replace(/\s+/g,'');const out={city:'',district:'',road:'',section:'',lane:'',alley:'',number:'',floor:'',room:''};
  const take=(key,re)=>{const m=text.match(re);if(m){out[key]=m[1];text=text.slice(m[0].length);}};
+ if(/^(?:台南市|臺南市)?麻豆區港子尾(?=[0-9０-９])/.test(text))text=text.replace('港子尾','港子尾路');
  take('city',/^(.{2,3}?)[縣市]/);take('district',/^(.{1,4}?)[鄉鎮市區]/);take('road',/^(.*?)[路街]/);take('section',/^([^巷弄號樓]+)段/);take('lane',/^([^弄號樓]+)巷/);take('alley',/^([^號樓]+)弄/);take('number',/^([^樓]+?)號/);take('floor',/^([^室]+?)樓/);if(text){out.room=text.replace(/^之/,'').replace(/室$/,'');}return out;
 }
 function invoiceSource773(c,side,row){
@@ -17988,6 +17989,9 @@ body .top:has(>#home-progress-tabs:not([hidden])){flex-wrap:nowrap!important;gap
 document.querySelector('.app-version').textContent='V1562';
 document.querySelector('title').textContent='成交管理 V1562・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1562・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1563';
+document.querySelector('title').textContent='成交管理 V1563・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1563・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
