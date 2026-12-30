@@ -5743,6 +5743,7 @@ function navSectionCompleteV187(section){
   if(el.dataset.sellerText==='authNote'||el.dataset.buyerText==='authNote')continue;if(el.dataset.invoiceId&&['number','date','rate'].includes(el.dataset.invoiceKey)){const r=invoiceRows(draft,el.dataset.invoiceSide).find(r=>r.id===el.dataset.invoiceId);if(invoiceExemptionV218(r))continue;}
   if(/備註|記事|回覆|Note|note|Reply|reply|preview|Preview|search|Search/.test(label+' '+key)||/^contract[2-9]$/.test(el.dataset.field||'')||el.dataset.invoiceKey==='note')continue;
   if(el.type==='checkbox'){
+   if(el.dataset.cancellationKeyV1534==='enabled')continue;
    if(el.hasAttribute('data-payment-toggle')){if(!fields.some(x=>x.hasAttribute('data-payment-toggle')&&x.checked))return false;continue;}
    if(el.closest('.choice-options')||el.hasAttribute('data-bottom-match'))continue;
    const k=checkMarkKey(el)||el.dataset.field,mark=draft._checkMarks?.[k]??el.dataset.mark??'';
@@ -6777,6 +6778,7 @@ function navBaseReasons491(section){const missing=[];
   if(el.dataset.sellerText==='authNote'||el.dataset.buyerText==='authNote')continue;if(el.dataset.invoiceId&&['number','date','rate'].includes(el.dataset.invoiceKey)){const r=invoiceRows(draft,el.dataset.invoiceSide).find(r=>r.id===el.dataset.invoiceId);if(invoiceExemptionV218(r))continue;}
   if(/備註|記事|回覆|Note|note|Reply|reply|preview|Preview|search|Search/.test(label+' '+key)||/^contract[2-9]$/.test(el.dataset.field||'')||el.dataset.invoiceKey==='note')continue;
   if(el.type==='checkbox'){
+   if(el.dataset.cancellationKeyV1534==='enabled')continue;
    if(el.hasAttribute('data-payment-toggle')){if(!fields.some(x=>x.hasAttribute('data-payment-toggle')&&x.checked))missing.push(label+'：尚未選擇');continue;}
    if(el.closest('.choice-options')||el.hasAttribute('data-bottom-match'))continue;
    const k=checkMarkKey(el)||el.dataset.field,mark=draft._checkMarks?.[k]??el.dataset.mark??'';
@@ -17972,6 +17974,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1560';
 document.querySelector('title').textContent='成交管理 V1560・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1560・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1561';
+document.querySelector('title').textContent='成交管理 V1561・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1561・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
