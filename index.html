@@ -16875,7 +16875,16 @@ invoiceRender773=function(){
    await downloadExcelPrintV965(invoicePrintHTML773(v,setup),{pageSelector:'.page',contentSelector:'.ink',pageWidth:Number(setup.width),pageHeight:Number(setup.height),paperSize:256,sheetName:'發票套印',invoiceType:v.type},invoiceExcelFilenameV1491(v));
    flushAuto().catch(error=>console.error('發票套印內容背景儲存失敗',error));
    toast('已下載 Excel 發票套印檔');
-  }catch(error){console.error(error);if(errorBox)errorBox.textContent='Excel套印檔產生失敗：'+(error.message||error);}
+  }catch(error){
+   console.error(error);
+   const message='Excel 未下載：'+(error.message||error);
+   if(errorBox)errorBox.textContent=message;
+   window.alert(message);
+   if(message.includes('發票日期')){
+    const fields=['year','month','day'].map(key=>dialog.querySelector('[data-ip-field="'+key+'"]')).filter(Boolean);
+    (fields.find(field=>!field.value.trim())||fields[0])?.focus();
+   }
+  }
   finally{button.disabled=false;button.textContent=oldText;}
  });
  return result;
@@ -17902,6 +17911,9 @@ caseLinkedListsHTMLV1362=function(){
 document.querySelector('.app-version').textContent='V1554';
 document.querySelector('title').textContent='成交管理 V1554・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1554・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1555';
+document.querySelector('title').textContent='成交管理 V1555・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1555・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
