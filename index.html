@@ -17977,6 +17977,17 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1561';
 document.querySelector('title').textContent='成交管理 V1561・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1561・彩虹版'},set(){}});
+{const style=document.createElement('style');style.textContent=`
+body .top:has(>#home-progress-tabs:not([hidden])){flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto;align-items:center;min-width:0}
+#listTitle,#home-progress-filter-pills#home-progress-filter-pills{flex:none!important;white-space:nowrap;flex-wrap:nowrap!important}
+#home-progress-filter-pills button{white-space:nowrap;flex:none}
+@media(max-width:1950px){
+#home-progress-tabs#home-progress-tabs,#home-progress-filter-pills#home-progress-filter-pills{gap:4px!important}
+#home-progress-tabs#home-progress-tabs button,#home-progress-filter-pills#home-progress-filter-pills button{padding-inline:7px!important;font-size:12px!important}
+}`;document.head.append(style);}
+document.querySelector('.app-version').textContent='V1562';
+document.querySelector('title').textContent='成交管理 V1562・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1562・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
