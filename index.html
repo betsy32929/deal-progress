@@ -16579,7 +16579,7 @@ bossFeeText602=function(){
  const feeText=(label,fee)=>{
   if(fee===''||fee==null)return '製作 '+label+'服務費確認單 金額待確認';
   const amount=num(fee),percent=price?amount*100/price:NaN,integer=Math.round(percent),exact=Number.isFinite(percent)&&integer>=1&&integer<=6&&Math.abs(percent-integer)<1e-9;
-  return exact?'製作 '+label+'服務費確認單 '+plain(price)+'*'+(integer/100)+' = *'+money(amount)+'*':'製作 '+label+'服務費 '+money(amount);
+  return '製作 '+label+'服務費確認單 '+(exact?plain(price)+'*'+(integer/100)+' = *'+money(amount)+'*':money(amount));
  };
  const lines=['物件：'+title,'','預計'+(c.dealDate?roc(c.dealDate):'日期待確認')+' '+place+' '+(c.planTime?closingPlanTimeV316(c.planTime):'時間待確認')+'簽約','業務回報 成交'+(c.price!==''&&c.price!=null?fmt(price/10000)+'萬':'待確認'),''];
  for(const [side,label,role,name] of [['seller','賣方','開發',c.dev],['buyer','買方','銷售',c.sale]])lines.push(feeText(label,c[side+'Fee']),role+'：'+(name||'待確認'),'');
@@ -17992,6 +17992,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1563';
 document.querySelector('title').textContent='成交管理 V1563・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1563・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1564';
+document.querySelector('title').textContent='成交管理 V1564・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1564・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
