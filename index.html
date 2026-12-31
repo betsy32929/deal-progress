@@ -7329,7 +7329,7 @@ function mountBossFee602(){const seller=document.querySelector('#s2 .commission-
 const openBefore602=openCase;openCase=async function(){const result=await openBefore602.apply(this,arguments);mountBossFee602();return result;};
 document.addEventListener('change',e=>{if(e.target.id!=='boss-fee-date602')return;try{const date=bossFeeDateParse621(e.target.value);(draft._bossFee602??={}).date=date;e.target.value=bossFeeDateDisplay621(date);e.target.setCustomValidity('');e.target.nextElementSibling.textContent='';dirty=true;scheduleAuto();}catch{e.target.setCustomValidity('請輸入有效日期');e.target.nextElementSibling.textContent='請輸入有效日期';}});
 document.addEventListener('input',e=>{if(e.target.id!=='boss-fee-text602')return;(draft._bossFee602??={}).text=e.target.value;dirty=true;scheduleAuto();});
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-boss-fee-open602')){let d=$('boss-fee-dialog602');if(!d){d=document.createElement('dialog');d.id='boss-fee-dialog602';d.innerHTML='<h3>回報王總LINE確認單金額</h3><p>可修改後複製，內容不會自動傳送。</p><textarea id="boss-fee-text602" aria-label="服務費確認單回報內文"></textarea><div><button type="button" data-boss-fee-reset602>重新帶入本件</button><button type="button" data-boss-fee-copy602>複製內文</button><button type="button" data-boss-fee-close602>關閉</button></div>';document.body.append(d);}$('boss-fee-text602').value=draft._bossFee602?.text??bossFeeText602();d.showModal();}if(b.hasAttribute('data-boss-fee-reset602')){$('boss-fee-text602').value=bossFeeText602();delete draft._bossFee602?.text;dirty=true;scheduleAuto();}if(b.hasAttribute('data-boss-fee-close602'))$('boss-fee-dialog602').close();if(b.hasAttribute('data-boss-fee-copy602')){const el=$('boss-fee-text602');try{await navigator.clipboard.writeText(el.value);toast('已複製確認單金額回報');}catch{el.select();toast(document.execCommand('copy')?'已複製':'請按 Ctrl+C 複製');}}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-boss-fee-open602')){let d=$('boss-fee-dialog602');if(!d){d=document.createElement('dialog');d.id='boss-fee-dialog602';d.innerHTML='<h3>回報王總LINE確認單金額</h3><p>可修改後複製，內容不會自動傳送。</p><textarea id="boss-fee-text602" aria-label="服務費確認單回報內文"></textarea><div><button type="button" data-boss-fee-reset602>重新帶入本件</button><button type="button" data-boss-fee-copy602>複製內文</button><button type="button" data-boss-fee-close602>關閉</button></div>';document.body.append(d);}$('boss-fee-text602').value=bossPreview1565();d.showModal();}if(b.hasAttribute('data-boss-fee-reset602')){$('boss-fee-text602').value=bossFeeText602();delete draft._bossFee602?.text;dirty=true;scheduleAuto();}if(b.hasAttribute('data-boss-fee-close602'))$('boss-fee-dialog602').close();if(b.hasAttribute('data-boss-fee-copy602')){const el=$('boss-fee-text602');try{await navigator.clipboard.writeText(el.value);toast('已複製確認單金額回報');}catch{el.select();toast(document.execCommand('copy')?'已複製':'請按 Ctrl+C 複製');}}});
 {const s=document.createElement('style');s.textContent='.fee-layout602{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}.fee-layout602>div{min-width:0}#boss-fee602{display:grid;gap:10px;padding:12px;border:1px solid #cbd9ed;border-radius:10px;background:#f5f8ff}#boss-fee602 label{display:grid;gap:4px}#boss-fee-shot602 label{display:flex}#boss-fee-dialog602{width:min(850px,94vw);padding:20px}#boss-fee-text602{min-height:330px;width:100%;line-height:1.7}#boss-fee-dialog602>div{display:flex;justify-content:space-between;gap:10px;margin-top:12px}@media(max-width:1000px){.fee-layout602{grid-template-columns:1fr}}';document.head.append(s);}
 
 {const s=document.createElement('style');s.textContent='#modal [data-action-box="同事附件"] .action-foot,#modal [data-action-box="同事附件"] .last-modified,#modal [data-action-box="同事附件"] .operator-audit{display:none!important}';document.head.append(s);}
@@ -16573,8 +16573,18 @@ taiReportText=function(c,result=taiCalculation(c)){
  return lines.join('\n');
 };
 /* V1444: Apply the same exact 1%-6% fee-formula rule to the confirmation-amount report. */
+function bossPreview1565(){
+ const saved=draft._bossFee602?.text;
+ if(saved==null||!String(saved).trim()||(/^物件：地區\s/.test(saved)&&saved.includes('業務回報 成交待確認')&&saved.includes('開發：待確認')&&saved.includes('銷售：待確認')))return bossFeeText602();
+ return saved;
+}
 bossFeeText602=function(){
- const c=draft,price=num(c.price),address=String(c.address||'').trim(),title=[caseIdentityArea(address),c.name,shortCaseTitleAddress(address)].filter(Boolean).join('-'),place=String(c.location||'地點待確認').trim().replace(/(?:簽約)+$/,'');
+ const c={...draft};
+ for(const key of ['address','name','location','dealDate','planTime','price','sellerFee','buyerFee','dev','sale']){
+  const el=$('f-'+key),raw=el?.value?.trim();if(!raw||!$('form')?.contains(el))continue;
+  try{if(['price','sellerFee','buyerFee'].includes(key))c[key]=parseNumber(raw,key);else if(key==='dealDate')c[key]=parseDate(raw);else if(key!=='planTime'||!c.planTime)c[key]=raw;}catch{}
+ }
+ const price=num(c.price),address=String(c.address||'').trim(),title=[caseIdentityArea(address),c.name,shortCaseTitleAddress(address)].filter(Boolean).join('-'),place=String(c.location||'地點待確認').trim().replace(/(?:簽約)+$/,'');
  const plain=value=>String(Math.round(Number(value)||0)),money=value=>fmt(Math.round(Number(value)||0));
  const feeText=(label,fee)=>{
   if(fee===''||fee==null)return '製作 '+label+'服務費確認單 金額待確認';
@@ -17995,6 +18005,9 @@ Object.defineProperty(document,'title',{configurable:true,get(){return '成交�
 document.querySelector('.app-version').textContent='V1564';
 document.querySelector('title').textContent='成交管理 V1564・彩虹版';
 Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1564・彩虹版'},set(){}});
+document.querySelector('.app-version').textContent='V1565';
+document.querySelector('title').textContent='成交管理 V1565・彩虹版';
+Object.defineProperty(document,'title',{configurable:true,get(){return '成交管理 V1565・彩虹版'},set(){}});
 document.documentElement.classList.add('version-ready-v1460');
 </script>
 </body></html>
